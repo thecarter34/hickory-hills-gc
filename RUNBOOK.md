@@ -1,8 +1,14 @@
 ---
-slug: hickory-hills-gc
+workflow: v1
+name: Hickory Hills Gc
+type: prospect
 status: MOCKED
-last_touched: 2026-11-10
+next: 'Mockup built in site/; no pitch drafted - decide: pitch or drop'
+blocker: none
+last_touched: '2026-11-10'
+repo: /workspace/clients/hickory-hills-gc
 deploy: https://hickory-hills-gc.pages.dev
+slug: hickory-hills-gc
 ---
 
 # Hickory Hills Gc — client record

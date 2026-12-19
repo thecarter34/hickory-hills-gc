@@ -1061,10 +1061,10 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 3rem;
+  gap: 1.6rem;
   font-family: var(--f-body);
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-green);
 }
@@ -2246,4 +2246,88 @@ p, li { text-wrap: pretty; }
   color: var(--c-cream);
   border-color: rgba(245, 239, 227, 0.7);
   background: transparent;
+}
+
+/* -------------------------------------------------------------------------
+   Weddings & celebrations — venue awards, two-column venue split, form notes
+   ------------------------------------------------------------------------- */
+
+.venue-awards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.6rem;
+}
+@media (max-width: 760px) { .venue-awards { grid-template-columns: 1fr; } }
+
+.venue-award {
+  border: 1px solid var(--c-rule);
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  background: var(--c-cream);
+}
+.venue-award__place {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--c-green-deep);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+.venue-award__title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--c-ink);
+}
+.venue-award__src {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-stone);
+}
+
+/* two even columns — no media element, so nothing renders half-empty */
+.venue-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-5);
+  align-items: start;
+}
+@media (max-width: 880px) { .venue-split { grid-template-columns: 1fr; gap: 2rem; } }
+.venue-split .split__features { grid-template-columns: 1fr; }
+
+.outings__form-note {
+  font-size: 0.9rem;
+  color: var(--c-stone);
+  margin-top: 0.8rem;
+}
+.outings__form-note a { color: var(--c-green); border-bottom: 1px solid var(--c-brass); }
+
+.checkbox,
+.field label.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.5;
+  color: var(--c-ink);
+  margin-bottom: 0;
+  cursor: pointer;
+}
+.checkbox input {
+  width: auto;
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--c-green);
 }

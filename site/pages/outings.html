@@ -77,8 +77,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="outings">
-      <div class="reveal">
+    <div class="reveal" style="max-width: 64ch;">
         <div class="eyebrow" style="margin-bottom: 1rem;">What we help with</div>
         <h2>Outing coordination, <em>from cart staging to the final toast.</em></h2>
         <p class="lede" style="margin: 1rem 0 1.6rem;">Every outing is coordinated on-site by Megan Bechel or General Manager John Norby.</p>
@@ -95,14 +94,82 @@
           Have your dates in mind before you call.
         </p>
       </div>
+    </div>
+</section>
 
-      <div class="outings__form-wrap reveal">
+<section class="section section--parchment">
+  <div class="container">
+    <div class="section__head reveal">
+      <div class="eyebrow">Weddings &amp; Celebrations</div>
+      <h2>A venue the readers <em>keep voting for.</em></h2>
+      <p class="lede" style="margin-top: 1rem;">
+        A brand-new three-season pavilion, the clubhouse, and Hickory House — with full
+        beverage service, catering, and event coordination. Seats up to 200.
+      </p>
+    </div>
+
+    <!-- venue-awards: the three real Volume One 2026 placements -->
+    <div class="venue-awards reveal">
+      <div class="venue-award">
+        <span class="venue-award__place">1st</span>
+        <span class="venue-award__title">Best Rehearsal Dinner Venue</span>
+        <span class="venue-award__src">Volume One · Best of Weddings 2026</span>
+      </div>
+      <div class="venue-award">
+        <span class="venue-award__place">2nd</span>
+        <span class="venue-award__title">Best Venue for a Wedding Reception</span>
+        <span class="venue-award__src">Volume One · Best of Weddings 2026</span>
+      </div>
+      <div class="venue-award">
+        <span class="venue-award__place">3rd</span>
+        <span class="venue-award__title">Best Wedding Venue</span>
+        <span class="venue-award__src">Volume One · Best of Weddings 2026</span>
+      </div>
+    </div>
+
+    <div class="venue-split reveal" style="margin-top: 3rem;">
+      <div class="split__text">
+        <h3>Three rooms, one property</h3>
+        <ul class="split__features">
+          <li><i class="ph-fill ph-house-line" aria-hidden="true"></i> <strong>The Pavilion</strong> — a brand-new three-season space, built for receptions</li>
+          <li><i class="ph-fill ph-buildings" aria-hidden="true"></i> <strong>The Clubhouse</strong> — steps from the first tee</li>
+          <li><i class="ph-fill ph-house" aria-hidden="true"></i> <strong>Hickory House</strong> — a quieter room for the smaller party</li>
+        </ul>
+      </div>
+      <div class="split__text">
+        <h3>Everything handled</h3>
+        <ul class="split__features">
+          <li><i class="ph-fill ph-fork-knife" aria-hidden="true"></i> Full catering</li>
+          <li><i class="ph-fill ph-beer" aria-hidden="true"></i> Full beverage service</li>
+          <li><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Event planning &amp; coordination</li>
+          <li><i class="ph-fill ph-gift" aria-hidden="true"></i> Bring your own decor</li>
+          <li><i class="ph-fill ph-cake" aria-hidden="true"></i> Wedding receptions, rehearsal dinners, showers, holiday parties, banquets</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="tiers__fineprint" style="margin-top: 2.4rem;">
+      Venue rental, group rates, and executive meeting packages — call Megan at
+      <a href="tel:+17158784543" style="color: var(--c-green); border-bottom: 1px solid var(--c-brass);">(715) 878-4543</a>
+      or email <a href="mailto:eventshhgc@gmail.com" style="color: var(--c-green); border-bottom: 1px solid var(--c-brass);">eventshhgc@gmail.com</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="outings__form-wrap reveal" style="max-width: 760px; margin: 0 auto;">
         <h3 style="font-family: var(--f-display); font-style: italic; font-size: 1.6rem; margin-bottom: 1.4rem; color: var(--c-green-deep);">Outing inquiry</h3>
+        <p class="outings__form-note" style="margin-bottom: 1rem;">
+          For weddings, receptions, and rehearsal dinners, email
+          <a href="mailto:eventshhgc@gmail.com">eventshhgc@gmail.com</a> — or call Megan directly at
+          <a href="tel:+17158784543">(715) 878-4543</a>.
+        </p>
         <p style="margin-bottom: 1rem; font-size: 0.92rem; color: var(--c-stone);">
           Sends an email to <a href="mailto:info@golfhickoryhills.com" style="color: var(--c-green); border-bottom: 1px solid var(--c-brass);">info@golfhickoryhills.com</a>.
           In production this would route to the clubhouse's booking system.
         </p>
-        <form action="mailto:info@golfhickoryhills.com?subject=Group%20Outing%20Inquiry%20%E2%80%94%20Hickory%20Hills" method="POST" enctype="text/plain">
+        <form action="mailto:info@golfhickoryhills.com?subject=Event%20Inquiry%20%E2%80%94%20Hickory%20Hills" method="POST" enctype="text/plain">
           <div class="form-grid">
             <div class="field"><label for="name">Name</label><input id="name" name="name" required /></div>
             <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
@@ -117,17 +184,28 @@
                 <option>65–96</option>
                 <option>97–144</option>
               </select>
+              <p class="outings__form-note" style="margin-top: 0.4rem;">
+                Venue events seat up to 200.
+              </p>
             </div>
             <div class="field full">
-              <label for="type">Type of outing</label>
+              <label for="type">Type of event</label>
               <select id="type" name="type">
                 <option>Charity / Fundraiser</option>
                 <option>Corporate day</option>
-                <option>Wedding send-off</option>
+                <option>Wedding / reception</option>
+                <option>Rehearsal dinner</option>
                 <option>Retirement / birthday</option>
                 <option>Family reunion</option>
+                <option>Corporate meeting / executive package</option>
                 <option>Other</option>
               </select>
+            </div>
+            <div class="field full">
+              <label class="checkbox" for="venue">
+                <input id="venue" name="venue" type="checkbox" />
+                <span>This is a venue event (wedding, reception, rehearsal dinner, banquet)</span>
+              </label>
             </div>
             <div class="field full"><label for="notes">Anything else we should know</label><textarea id="notes" name="notes"></textarea></div>
           </div>
@@ -138,7 +216,6 @@
         </form>
       </div>
     </div>
-  </div>
 </section>
 
 </main>

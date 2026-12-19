@@ -21,7 +21,7 @@ and Cloudflare Pages `root_dir=site` with a **blank build command**.
 - Homepage byte-identical before and after the move; the published tree is unchanged.
 
 ## UI/UX polish pass (2026-12-19)
-Branch `feat/ui-ux-polish-pass` · commits `1fb8097` + `a0fc747` · preview `https://237c65fd.hickory-hills-gc.pages.dev`
+Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6` · preview `https://bf15b358.hickory-hills-gc.pages.dev`
 **Not merged to `dev` yet — the canonical `hickory-hills-gc.pages.dev` still serves the pre-polish site.**
 
 ### QA receipt
@@ -91,7 +91,7 @@ rather than a dev comment. **No date is invented**; the page still says the
 entries are samples and to call the clubhouse for the real schedule.
 
 ### Live preview verification (final)
-`https://237c65fd.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
+`https://bf15b358.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
 {1280×900, 393×852} returns HTTP 200 with **overflowX = 0**, exactly one
 `<main id="main">`, zero broken images, zero JS page errors.
 
@@ -101,6 +101,8 @@ entries are samples and to call the clubhouse for the real schedule.
 - The gallery sunset tile is atmosphere, not a readable green — the source JPEG's
   ground is genuinely blown out below the horizon; no amount of gamma recovers it.
   Needs a reshoot, not more post-processing.
-- The `2026 scorecard` gallery card links to `pages/rates` (the download list).
-  A real PDF/printable scorecard would be better, but the club only has a JPEG
-  scan of the printed card.
+- The `Course map & scorecard` gallery card links to `pages/rates`, where the
+  scorecard download lives. The club only has a JPEG scan of the printed card -
+  a real printable PDF would be better.
+- Gallery is 2 photos + 2 info cards because the club owns only 2 distinct
+  photographs. A 4th daytime shot would let it run 3 photos + 1 card.

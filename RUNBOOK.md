@@ -21,7 +21,7 @@ and Cloudflare Pages `root_dir=site` with a **blank build command**.
 - Homepage byte-identical before and after the move; the published tree is unchanged.
 
 ## UI/UX polish pass (2026-12-19)
-Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6` · preview `https://bf15b358.hickory-hills-gc.pages.dev`
+Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6`, `d966a7d` · preview `https://c791f9b1.hickory-hills-gc.pages.dev`
 **Not merged to `dev` yet — the canonical `hickory-hills-gc.pages.dev` still serves the pre-polish site.**
 
 ### QA receipt
@@ -91,9 +91,65 @@ rather than a dev comment. **No date is invented**; the page still says the
 entries are samples and to call the clubhouse for the real schedule.
 
 ### Live preview verification (final)
-`https://bf15b358.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
+`https://c791f9b1.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
 {1280×900, 393×852} returns HTTP 200 with **overflowX = 0**, exactly one
 `<main id="main">`, zero broken images, zero JS page errors.
+
+### Photo + contrast pass (2026-12-19, commit `d966a7d`)
+Josh reported the gallery photos looked bad and raised contrast concerns.
+Both were real.
+
+**Photos.** The gallery lead tile was a crop of `hero-bridge.jpg` — the SAME
+photo the hero uses, so the bridge appeared twice on one page. The files also
+read as HDR-processed (saturation pushed, shadows crushed, highlights blown —
+that was the source JPEG, not our crop), the bridge dominated the frame and
+obstructed the green, and two images were being upscaled into their boxes
+(split-junior 1.28x, gallery-sunset 1.06x), which is what made them soft.
+
+Now: `gallery-hill` is the bridge hole re-framed on the green and flagstick
+with the trestle as a foreground accent; `gallery-sunset` is the golden-hour
+frame cropped tight on the flag with the sky out of shot, desaturated in the
+sky band only so the turf keeps its colour. All four images are cut to their
+exact display aspect (16:9 and 4:5), so nothing upscales.
+
+**Contrast.** The earlier audit used computed styles, which lie over photos
+and gradients. Rebuilt it to sample the REAL rendered pixels: hide the glyphs,
+screenshot, take the backdrop behind the text, compare. That surfaced **68
+real failures**, not the handful computed styles showed:
+- hero gold "Chippewa Valley" over the sky: **1.21:1** (needs 3.0 as large text)
+- hero stat labels **1.15:1**, stat numerals **2.77:1** (needs 4.5 / 3.0)
+- hero ghost button **2.13:1**, hero eyebrow **3.45:1**
+- facts label **4.43:1**, league card day label **1.68:1** on mobile
+Root cause: the overlay gradient thinned to 0.40 alpha exactly where the
+headline sits, so the bright sky showed through. Held the overlay dark
+through the middle band, added text shadows to hero type, lifted the gold to
+`#E4C489`, gave the ghost button a translucent dark base, darkened the two
+label colours.
+
+**Result: 0 pixel-true contrast failures across all 8 pages x {desktop,
+mobile}, and 0 upscaled images.**
+
+### Dev preview — the path-prefix trap (2026-12-19)
+Josh opened the Tailnet URL and got an unstyled page with broken images.
+Cause: `tailscale serve --set-path=/hh` strips the prefix before proxying, so
+every RELATIVE url in the html (`css/style.css`, `images/logo.png`) resolves
+against the site root and 404s. The html itself still returned 200, which is
+why a page-level check looked fine.
+
+Two ways to hit it: `.../hh` (no trailing slash) resolves `css/style.css` to
+`/css/style.css` -> 404; `.../hh/` resolves to `/hh/css/style.css` -> 200.
+The trailing-slash form works but is a footgun.
+
+**Fixed by serving at the root of a dedicated port:**
+`tailscale serve --bg --https=8448 8899`
+→ **https://hermes.tyrannosaurus-moth.ts.net:8448**
+
+Verified in a real browser: 8 stylesheets, Inter loaded, 0 broken images,
+0 http 4xx, 0 horizontal overflow.
+
+**Lesson recorded in skill `tailnet-dev-server`:** do not use `--set-path`
+for a static site; verify assets (not just the html) and assert
+`document.styleSheets.length > 0` plus a non-serif body font in a browser.
 
 ### Not done (needs Josh)
 - Merge `feat/ui-ux-polish-pass` → `dev` (production deploy) — **awaiting approval**

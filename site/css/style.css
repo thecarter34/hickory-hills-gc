@@ -2069,3 +2069,181 @@ p, li { text-wrap: pretty; }
 .gallery__card--alt .gallery__card-text { color: rgba(245, 239, 227, 0.78); }
 .gallery__card--alt .gallery__card-cta { color: var(--c-brass-soft); }
 .gallery__card--alt:hover .gallery__card-cta { color: var(--c-cream); }
+
+/* -------------------------------------------------------------------------
+   Gift Cards
+   ------------------------------------------------------------------------- */
+
+.giftcards__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+@media (max-width: 720px) { .giftcards__grid { grid-template-columns: 1fr; } }
+
+/* the card face: cream stock, green band, a real drop shadow so it reads as
+   a physical card lying on the page */
+.giftcard {
+  background: var(--c-cream);
+  border: 1px solid var(--c-rule);
+  border-radius: 3px;
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.giftcard__band {
+  background: var(--c-green);
+  color: var(--c-cream);
+  padding: 0.85rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.giftcard__band span:last-child { color: rgba(245, 239, 227, 0.88); }
+.giftcard__body {
+  padding: 2rem 1.8rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.giftcard__amount {
+  font-family: var(--f-display);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--c-green-deep);
+  margin-bottom: 0.9rem;
+}
+.giftcard__currency {
+  font-size: 0.55em;
+  vertical-align: 0.55em;
+  margin-right: 0.06em;
+  color: var(--c-brass-deep);
+}
+.giftcard__bonus {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--c-green);
+  margin-bottom: 1.4rem;
+}
+.giftcard__bonus i { color: var(--c-brass); font-style: normal; margin-right: 0.4rem; }
+.giftcard__meta {
+  list-style: none;
+  border-top: 1px solid var(--c-rule);
+  margin-bottom: 1rem;
+}
+.giftcard__meta li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--c-rule);
+  font-size: 0.95rem;
+  color: var(--c-stone);
+}
+.giftcard__meta strong {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--c-green);
+}
+.giftcard__value {
+  font-size: 0.92rem;
+  color: var(--c-stone);
+  margin-bottom: 1.6rem;
+}
+.giftcard__value strong { color: var(--c-green-deep); font-weight: 600; }
+.giftcard__cta { align-self: flex-start; margin-top: auto; }
+
+.giftcards__note {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--c-stone);
+}
+
+/* how it works */
+.giftcards__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+@media (max-width: 980px) { .giftcards__steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .giftcards__steps { grid-template-columns: 1fr; } }
+.giftcards__step { border-top: 2px solid var(--c-brass); padding-top: 1.2rem; }
+.giftcards__step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--c-brass);
+  border-radius: 50%;
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  color: var(--c-green-deep);
+}
+.giftcards__step h3 { font-size: 1.35rem; margin-bottom: 0.6rem; color: var(--c-green-deep); }
+.giftcards__step p { font-size: 0.95rem; color: var(--c-stone); line-height: 1.6; }
+.giftcards__step p strong { color: var(--c-green-deep); font-weight: 600; }
+
+/* bonus offers */
+.giftcards__subhead {
+  font-size: 1.6rem;
+  margin-bottom: 1.6rem;
+  color: var(--c-green-deep);
+}
+.giftcards__punch {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  margin-bottom: var(--s-5);
+}
+@media (max-width: 980px) { .giftcards__punch { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .giftcards__punch { grid-template-columns: 1fr; } }
+.giftcards__offers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 720px) { .giftcards__offers { grid-template-columns: 1fr; } }
+.giftcards__offer-note {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--c-stone);
+  line-height: 1.6;
+}
+
+/* closing CTA on the dark band */
+.giftcards__cta .section__head { max-width: 62ch; margin-left: auto; margin-right: auto; }
+.giftcards__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+/* .btn--cream only carries a fill inside .hero / .eclub / .conditions, so the
+   dark-band copy of it is set here: cream fill, deep green type. */
+.section--dark .giftcards__actions .btn--cream {
+  background: var(--c-cream);
+  color: var(--c-green-deep);
+  border: 1px solid var(--c-cream);
+}
+.section--dark .giftcards__actions .btn--cream:hover { background: #E4DCCB; color: var(--c-green-deep); }
+.section--dark .giftcards__actions .btn--ghost {
+  color: var(--c-cream);
+  border-color: rgba(245, 239, 227, 0.7);
+  background: transparent;
+}

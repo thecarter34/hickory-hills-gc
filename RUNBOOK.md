@@ -207,3 +207,68 @@ errors, stylesheets loaded).
   a real printable PDF would be better.
 - Gallery is 2 photos + 2 info cards because the club owns only 2 distinct
   photographs. A 4th daytime shot would let it run 3 photos + 1 card.
+
+## Branding: vector logo + asset set (2026-12-19)
+The club's only logo master is a 261x104 JPEG (`images/logo-original-circle.png`).
+No higher-resolution original exists (`?format=original` returns 261x104); the
+printed scorecard scan has more pixels but they encode scan noise and trace
+worse; no stock font matches, so the lettering is custom.
+
+**Route taken:** generated a high-resolution reference with the MiniMax image-edit
+endpoint (2560x1024) and vectorised that. Trace fidelity **98.3% IoU** against the
+AI source - far better than the ~94% ceiling the 261px master allowed, because the
+AI render had genuinely sharp edges rather than needing smoothing.
+
+**Known deviation (Josh-approved):** the shipped mark is the AI's *interpretation*.
+It differs from the club's existing artwork - GOLF sits in a different position and
+some letter proportions shifted. It will not be identical to embroidered merch or
+printed signage. Still worth asking the club for their original vector artwork;
+if it surfaces, retrace against it and swap the asset, no markup changes needed.
+
+### Asset set (`site/images/brand/`)
+| File | Use |
+|---|---|
+| `logo.svg` | nav - green ink `#1F3D2B` on cream |
+| `logo-cream.svg` | footer - cream ink on `--c-green-deep` |
+| `logo-mono.svg` | print / embroidery / single colour |
+| `logo-white.svg` | photo overlays |
+| `favicon.svg` + `favicon-16/32/48.png` | per-size artwork (16/32 simplified single hill, 48+ full mark) |
+| `apple-touch-icon.png`, `icon-192/512.png` | iOS / Android / PWA |
+| `og-image.png` | 1200x630 social card |
+| `logo.png`, `logo@2x.png`, `logo-cream.png` | raster fallbacks |
+
+Also added `site/site.webmanifest`, `og:image` + `twitter:card` on all 8 pages.
+
+### Why the footer needed its own file
+The new SVG is transparent green ink with no plate. The old PNG only read on the
+dark green footer because it carried a white oval. A like-for-like swap would have
+put green on green - invisible. Footer now uses `logo-cream.svg`.
+
+### QA receipt
+Playwright, all 8 pages, desktop 1440x900 + mobile 390x844. 0 HTTP errors, 0 broken
+images, both logos load with non-zero natural dimensions. Footer contrast measured
+(not eyeballed) - worst case 5.77:1 against a 4.5 requirement, AA pass.
+
+## Map: official Google Maps embed (2026-12-19)
+Replaced the OpenStreetMap iframe on `/` and `/pages/contact.html`.
+
+**Bug fixed:** the OSM marker sat at `44.8113,-91.4985` - **7.26 miles (11.69 km)
+from the actual course** at `44.7134971,-91.4442214`. Anyone using it for
+directions was sent to the wrong part of Eau Claire.
+
+Embed uses their Google Business Profile CID `3090503092320899074` so it resolves to
+the verified listing (4.6 stars, 267 reviews) rather than a name search that could
+drift. Keyless embed - no API key in markup, no billing exposure. The CSS
+`grayscale(0.6)` filter was removed so it renders in Google's own colours.
+Verified on `/` and `/pages/contact.html`, desktop + mobile; no 4xx, Google's
+attribution not clipped.
+
+The live 4.6-star/267-review GBP listing is useful leverage if GBP management is
+ever pitched alongside the site.
+
+## Not done (needs Josh)
+- `site/images/logo.svg` is an unreferenced leftover from the pre-AI traced-SVG
+  attempt (10:04). Not referenced by any page, style or script. Left untracked and
+  uncommitted rather than deleted - needs a decision.
+- The club's original vector artwork - one email to whoever printed the scorecard
+  and merch would let us retrace against the real mark.

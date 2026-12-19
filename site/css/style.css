@@ -273,22 +273,18 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   grid-template-columns: repeat(6, 1fr);
   gap: 0.6rem;
   margin-top: 2rem;
+  align-items: start;
 }
-@media (max-width: 720px) { .gallery__grid { grid-template-columns: repeat(2, 1fr); } }
 
 .gallery__tile {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--c-cream-2);
   border-radius: 2px;
 }
-.gallery__tile--wide { grid-column: span 3; aspect-ratio: 16 / 9; }
+.gallery__tile--wide { grid-column: span 3; }
 .gallery__tile--wide + .gallery__tile { grid-column: span 3; }
-@media (max-width: 720px) {
-  .gallery__tile--wide { grid-column: span 2; aspect-ratio: 4 / 3; }
-  .gallery__tile--wide + .gallery__tile { grid-column: span 1; }
-}
 
 .gallery__tile img {
   width: 100%; height: 100%;
@@ -300,16 +296,18 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 .gallery__tile figcaption {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  padding: 1rem 1.2rem;
+  padding: 2.2rem 1.2rem 1rem;
   font-size: 0.85rem;
   color: var(--c-cream);
-  background: linear-gradient(180deg, transparent 0%, rgba(20,42,29,0.85) 100%);
+  background: linear-gradient(180deg, rgba(20,42,29,0) 0%, rgba(20,42,29,0.86) 62%);
   letter-spacing: 0.02em;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(6px);
   transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
 }
-.gallery__tile:hover figcaption { opacity: 1; transform: translateY(0); }
+.gallery__tile:hover figcaption,
+.gallery__tile:focus-within figcaption { opacity: 1; transform: translateY(0); }
 
 .gallery__note {
   margin-top: 1.6rem;
@@ -1755,7 +1753,8 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 .sticky-cta .secondary { background: transparent; color: var(--c-green); border: 1px solid var(--c-green); }
 @media (max-width: 720px) {
   .sticky-cta { display: flex; }
-  body { padding-bottom: 76px; }
+  /* clear the fixed CTA bar so the last line of content is never hidden */
+  body { padding-bottom: 96px; }
 }
 
 /* -------------------------------------------------------------------------
@@ -1876,8 +1875,8 @@ p, li { text-wrap: pretty; }
   .gallery__tile figcaption {
     opacity: 1;
     transform: translateY(0);
-    background: linear-gradient(180deg, rgba(20,42,29,0) 0%, rgba(20,42,29,0.88) 45%);
-    padding: 1.6rem 1.2rem 1rem;
+    background: linear-gradient(180deg, rgba(20,42,29,0) 0%, rgba(20,42,29,0.86) 62%);
+    padding: 2.2rem 1.2rem 1rem;
   }
 }
 
@@ -1918,8 +1917,12 @@ p, li { text-wrap: pretty; }
   .hero__ctas .btn { width: 100%; justify-content: center; }
   .hero__stats { margin-top: 2.6rem; }
   .btn { min-height: 44px; }
-  .gallery__tile--wide { grid-column: span 2; }
-  .gallery__grid { gap: 0.5rem; }
+  .gallery__grid { grid-template-columns: 1fr; gap: 0.5rem; }
+  .gallery__tile,
+  .gallery__tile--wide,
+  .gallery__tile--wide + .gallery__tile { grid-column: 1 / -1; }
+  .gallery__card { min-height: 0; padding: 1.6rem 1.4rem; }
+  .gallery__card-title { font-size: 1.45rem; }
 }
 @media (max-width: 400px) {
   .container { padding: 0 1rem; }
@@ -1935,6 +1938,8 @@ p, li { text-wrap: pretty; }
 }
 
 /* --- gallery: the course map gets its own card, not another photo ------ */
+/* An info card sizes to its content - it must never inherit the photo
+   tile's fixed aspect-ratio, or the text gets clipped mid-sentence. */
 .gallery__card {
   display: flex;
   flex-direction: column;
@@ -1942,6 +1947,10 @@ p, li { text-wrap: pretty; }
   justify-content: center;
   gap: 0.7rem;
   padding: 2rem 1.8rem;
+  aspect-ratio: auto;
+  min-height: 15rem;
+  height: auto;
+  overflow: visible;
   background: var(--c-green-deep);
   color: var(--c-cream);
   border: 1px solid var(--c-green-deep);

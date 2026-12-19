@@ -267,8 +267,10 @@ The live 4.6-star/267-review GBP listing is useful leverage if GBP management is
 ever pitched alongside the site.
 
 ## Not done (needs Josh)
-- `site/images/logo.svg` is an unreferenced leftover from the pre-AI traced-SVG
-  attempt (10:04). Not referenced by any page, style or script. Left untracked and
-  uncommitted rather than deleted - needs a decision.
+- The pre-AI traced-SVG attempt (`logo-traced-pre-ai.svg`) was accidentally
+  swept into the published tree by a `git add site/` and would have shipped as
+  dead weight. Untracked from the repo and moved to `assets-src/images/`, which
+  Pages does not publish (`root_dir=site`). The file is preserved on disk if
+  anyone wants to compare it against the shipped mark.
 - The club's original vector artwork - one email to whoever printed the scorecard
   and merch would let us retrace against the real mark.

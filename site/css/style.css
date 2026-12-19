@@ -93,7 +93,6 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 
 .lede {
   font-family: var(--f-display);
-  font-style: italic;
   font-size: clamp(1.15rem, 1.4vw, 1.35rem);
   line-height: 1.55;
   color: var(--c-green-soft);
@@ -627,7 +626,7 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   color: rgba(245, 239, 227, 0.85);
 }
 .tees__head--blue { background: linear-gradient(180deg, #1F3D2B 0%, #142A1D 100%); }
-.tees__head--white { background: linear-gradient(180deg, #2D5440 0%, #1F3D2B 100%); }
+.tees__head--white { background: linear-gradient(180deg, #3E6E55 0%, #2D5440 100%); }
 .tees__head--red { background: linear-gradient(180deg, #9C7B3F 0%, #6E5A30 100%); }
 .tees__holes {
   list-style: none;
@@ -915,7 +914,6 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   max-width: 54ch;
   color: rgba(245, 239, 227, 0.96);
   text-shadow: 0 1px 14px rgba(10, 22, 14, 0.7), 0 1px 3px rgba(10, 22, 14, 0.55);
-  font-style: italic;
   line-height: 1.5;
   margin-bottom: 2.6rem;
 }
@@ -940,13 +938,28 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 }
 .btn--primary { background: var(--c-green); color: var(--c-cream); }
 .btn--primary:hover { background: var(--c-green-deep); transform: translateY(-1px); }
+/* Primary CTA on a dark surface: invert to cream so the button is actually
+   visible against green-deep (green-on-green measured 1.28:1, brass 2.26:1).
+   Cream fill on green-deep is 13.3:1. */
+.conditions .btn--primary,
+.eclub .btn--brass,
+.hero .btn--brass {
+  background: var(--c-cream);
+  color: var(--c-green-deep);
+  border: 1px solid var(--c-cream);
+}
+.conditions .btn--primary:hover,
+.eclub .btn--brass:hover,
+.hero .btn--brass:hover {
+  background: #E4DCCB;
+  color: var(--c-green-deep);
+}
 .btn--ghost {
   background: rgba(20, 42, 29, 0.38);
   color: var(--c-cream);
   border: 1px solid rgba(245, 239, 227, 0.7);
   text-shadow: 0 1px 8px rgba(10, 22, 14, 0.6);
 }
-.btn--ghost:hover { background: rgba(245, 239, 227, 0.14); border-color: var(--c-cream); }
 .btn--ghost:hover { background: rgba(245, 239, 227, 0.08); border-color: var(--c-cream); }
 .btn--brass { background: var(--c-brass-deep); color: var(--c-cream); }
 .btn--brass:hover { background: #5A4423; }
@@ -961,11 +974,11 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0;
-  border-top: 1px solid rgba(245, 239, 227, 0.15);
+  border-top: 1px solid rgba(245, 239, 227, 0.32);
 }
 .hero__stat {
   padding: 1.6rem 1.4rem;
-  border-right: 1px solid rgba(245, 239, 227, 0.15);
+  border-right: 1px solid rgba(245, 239, 227, 0.32);
 }
 .hero__stat:last-child { border-right: 0; }
 .hero__stat strong {
@@ -988,7 +1001,7 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 @media (max-width: 720px) {
   .hero__stats { grid-template-columns: repeat(2, 1fr); }
   .hero__stat:nth-child(2) { border-right: 0; }
-  .hero__stat:nth-child(1), .hero__stat:nth-child(2) { border-bottom: 1px solid rgba(245, 239, 227, 0.15); }
+  .hero__stat:nth-child(1), .hero__stat:nth-child(2) { border-bottom: 1px solid rgba(245, 239, 227, 0.32); }
   .hero__lockup { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1100,7 +1113,7 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1690,6 +1703,7 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 }
 .footer ul { list-style: none; }
 .footer li { margin-bottom: 0.6rem; }
+.footer__inner li i.ph { margin-right: 0.45rem; font-size: 0.95em; vertical-align: -0.1em; }
 .footer a {
   color: rgba(245, 239, 227, 0.85);
   font-size: 0.95rem;
@@ -1908,6 +1922,7 @@ p, li { text-wrap: pretty; }
   .hero__ctas .btn { width: 100%; justify-content: center; }
   .hero__stats { margin-top: 2.6rem; }
   .btn { min-height: 44px; }
+  .events__all a { min-height: 44px; align-items: center; }
   .gallery__grid { grid-template-columns: 1fr; gap: 0.5rem; }
   .gallery__tile,
   .gallery__tile--wide,

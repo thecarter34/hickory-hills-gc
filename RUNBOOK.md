@@ -21,7 +21,7 @@ and Cloudflare Pages `root_dir=site` with a **blank build command**.
 - Homepage byte-identical before and after the move; the published tree is unchanged.
 
 ## UI/UX polish pass (2026-12-19)
-Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6`, `d966a7d` · preview `https://c791f9b1.hickory-hills-gc.pages.dev`
+Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6`, `d966a7d`, `0882070`, `8b105bb` · preview `https://97acaf25.hickory-hills-gc.pages.dev`
 **Not merged to `dev` yet — the canonical `hickory-hills-gc.pages.dev` still serves the pre-polish site.**
 
 ### QA receipt
@@ -91,7 +91,7 @@ rather than a dev comment. **No date is invented**; the page still says the
 entries are samples and to call the clubhouse for the real schedule.
 
 ### Live preview verification (final)
-`https://c791f9b1.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
+`https://97acaf25.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
 {1280×900, 393×852} returns HTTP 200 with **overflowX = 0**, exactly one
 `<main id="main">`, zero broken images, zero JS page errors.
 
@@ -150,6 +150,38 @@ Verified in a real browser: 8 stylesheets, Inter loaded, 0 broken images,
 **Lesson recorded in skill `tailnet-dev-server`:** do not use `--set-path`
 for a static site; verify assets (not just the html) and assert
 `document.styleSheets.length > 0` plus a non-serif body font in a browser.
+
+### Gallery rebuild round 2 (2026-12-19, commits `0882070` + `8b105bb`)
+Josh's second mobile screenshot caught three real bugs the first pass missed.
+
+1. **Wrong crop.** `gallery-hill` was cropped y=164..947 of the source -
+   ABOVE the footbridge. The tile showed only treeline and sky while the
+   caption said "The signature footbridge on the front nine." Generated and
+   compared 4 candidate 16:9 crops; re-cropped to the one that holds both the
+   green+flagstick and the full bridge with its reflection.
+2. **Card text clipped.** `.gallery__card` inherited `aspect-ratio: 4/3` and
+   `overflow: hidden` from `.gallery__tile`. On mobile the card box was 132px
+   against 271px of needed content, so "Course map & scorecard" lost its
+   first word and both cards cut off mid-sentence. Cards now size to content
+   (`aspect-ratio: auto`, `overflow: visible`, `min-height`).
+3. **Mobile grid mismatch.** The 6-col desktop grid collapsed to 2 cols on
+   mobile (361px photo next to 177px cards), and a 16:9 source was being
+   cover-cropped into a 4:3 box. Tiles are now 16:9 to match the source
+   exactly; mobile stacks every tile full-width.
+4. **Caption inconsistency.** The gradient-over-photo caption read solid on
+   the dark sunset shot and translucent on the bright daytime shot, so the
+   two tiles looked like different components. Replaced with a solid dark
+   green bar, identical height/padding, always visible on both.
+
+**Also fixed:** the local dev server 404'd extensionless paths (`/pages/rates`)
+that every nav link uses — Cloudflare Pages serves those fine, so this was a
+pure local divergence that made the whole nav look broken on the Tailnet
+preview. The dev server now resolves extensionless paths the same way Pages
+does.
+
+**Verified:** 16/16 pages x viewports (200, stylesheets loaded, 0 broken
+images, 0 overflow, 0 clipped cards, 0 JS errors), 0 pixel-true contrast
+failures, 0 upscaled images, HTML parses clean on all 8 files.
 
 ### Not done (needs Josh)
 - Merge `feat/ui-ux-polish-pass` → `dev` (production deploy) — **awaiting approval**

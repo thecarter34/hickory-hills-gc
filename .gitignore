@@ -12,3 +12,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Hermes agent working files (plan briefs, local notes)
+.hermes/

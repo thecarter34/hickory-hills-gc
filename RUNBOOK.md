@@ -22,7 +22,10 @@ and Cloudflare Pages `root_dir=site` with a **blank build command**.
 
 ## UI/UX polish pass (2026-12-19)
 Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6`, `d966a7d`, `0882070`, `8b105bb`, `80dd952` · preview `https://68c1505e.hickory-hills-gc.pages.dev`
-**Not merged to `dev` yet — the canonical `hickory-hills-gc.pages.dev` still serves the pre-polish site.**
+**Merged to `dev` and live** — `feat/ui-ux-polish-pass` fast-forwarded into `dev`
+on 2026-12-19. The canonical `hickory-hills-gc.pages.dev` now serves the polished
+site, the vector branding and the Google Maps embed. Branches `dev` and
+`feat/ui-ux-polish-pass` are both at `da69e0f`.
 
 ### QA receipt
 Audit: Playwright over all 8 pages × {1280×900 desktop, 393×852 iPhone 15 Pro}.
@@ -197,7 +200,8 @@ x viewports otherwise unaffected (200, 0 overflow, 0 broken images, 0 JS
 errors, stylesheets loaded).
 
 ### Not done (needs Josh)
-- Merge `feat/ui-ux-polish-pass` → `dev` (production deploy) — **awaiting approval**
+- ~~Merge `feat/ui-ux-polish-pass` → `dev` (production deploy)~~ — **done 2026-12-19**, live at
+  `https://hickory-hills-gc.pages.dev`
 - A 4th distinct daytime course photo would let the gallery carry 3 photos + 1 card
 - The gallery sunset tile is atmosphere, not a readable green — the source JPEG's
   ground is genuinely blown out below the horizon; no amount of gamma recovers it.

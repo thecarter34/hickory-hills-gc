@@ -2252,11 +2252,18 @@ p, li { text-wrap: pretty; }
    Weddings & celebrations — venue awards, two-column venue split, form notes
    ------------------------------------------------------------------------- */
 
+.venue-awards__src {
+  margin: 2.2rem 0 -1.2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-stone);
+}
 .venue-awards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  margin-top: 2.6rem;
 }
 @media (max-width: 760px) { .venue-awards { grid-template-columns: 1fr; } }
 
@@ -2266,6 +2273,22 @@ p, li { text-wrap: pretty; }
   text-align: center;
   background: var(--c-cream);
 }
+/* first place earns a brass border and a trophy, so the top honour reads at a glance.
+   The extra brass ring is a box-shadow rather than a thicker border: a 2px border would
+   push this card's content down 1px and knock the "1st" out of line with its neighbours. */
+.venue-award--first {
+  border-color: var(--c-brass);
+  box-shadow: 0 0 0 1px var(--c-brass), 0 12px 30px -18px rgba(0, 0, 0, 0.45);
+}
+.venue-award__icon {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--c-brass);
+  height: 2rem;
+  margin-bottom: 0.7rem;
+}
+.venue-award--first .venue-award__place { color: var(--c-brass-deep); }
 .venue-award__place {
   font-family: var(--f-display);
   font-style: italic;
@@ -2282,15 +2305,6 @@ p, li { text-wrap: pretty; }
   line-height: 1.4;
   color: var(--c-ink);
 }
-.venue-award__src {
-  display: block;
-  margin-top: 0.6rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--c-stone);
-}
-
 /* two even columns — no media element, so nothing renders half-empty */
 .venue-split {
   display: grid;

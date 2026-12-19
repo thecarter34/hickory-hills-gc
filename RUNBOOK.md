@@ -110,6 +110,78 @@ Checked the other ruled grids for the same class: the hero stat strip is 4 items
 columns and its 2×2 mobile fallback is already correct; no other grid draws
 dividers per cell.
 
+## Gift cards page (2026-12-19, commit `705d8b2`)
+New `site/pages/gift-cards.html`. Source of truth: the club's own holiday gift-card
+flyer (Josh supplied a photo of it) — $50 card comes with a FREE 9-hole certificate,
+$100 card with a FREE 18-hole certificate; punch card BOGO 25% off; Adult/Senior/
+Couple/Family membership includes a free $50 card, College/Junior a free $25 card.
+
+**No online purchase exists.** The club's site has no gift card page and ForeUp sells
+tee times only, so the CTA is **call the clubhouse** — there is deliberately no
+"Buy now"/checkout button. Gift card + certificate combined values: $50 card =
+$68.25–$79.00, $100 card = $127.50–$143.25.
+
+Nav: added to the mobile menu + footer "Play" column on all 8 pages. **The desktop nav
+was left alone** — measured only 78px of free space at 1440px, and it already wraps to
+two rows at 1024px. Adding a 9th item would crowd it.
+
+Gift cards are CSS-built (cream face, green band, embossed depth), no new image assets.
+
+## Weddings & events venue (2026-12-19, commits `6a8dccf` + `8be179b`)
+A "Weddings & Celebrations" section on `site/pages/outings.html`, plus homepage awards
+and clubhouse copy.
+
+**Real, verified awards** — Volume One "Best of Weddings" poll, 2026 results:
+- **1st — Best Rehearsal Dinner Venue**
+- 2nd — Best Venue for a Wedding Reception
+- 3rd — Best Wedding Venue
+
+**Venue facts** (Volume One facility listing + the club's own site): brand-new
+3-season pavilion, plus Clubhouse and Hickory House; capacity **200**; full catering
+and beverage service; event planning & coordination; guests may bring their own decor.
+Events contact: Megan Bechel / John Norby, `eventshhgc@gmail.com`, (715) 878-4543.
+
+**The Bloody Mary.** Volume One: "you can even get their Sunday Bloody Marys to go
+(check out the Motherload Bloody. Trust me.)" They were a **top-10 finisher** in the
+2024 poll. They did **NOT** win Best Bloody Mary — Big T's Saloon won 2026 and
+Milwaukee Burger Company was 2nd. The site says top-10 finisher + the Motherload Bloody,
+never a win. Do not let anyone "fix" that into a win claim.
+
+**Form upgrade**: label is now "Type of event" (added Wedding / reception, Rehearsal
+dinner, Corporate meeting / executive package), a venue-event checkbox, a "Venue events
+seat up to 200" note, and a note routing venue events to `eventshhgc@gmail.com`.
+The honest line "In production this would route to the clubhouse's booking system."
+stays. mailto subject changed to `Event%20Inquiry`.
+
+**Homepage**: awards strip went 3 → 4 items ("1st Best Rehearsal Dinner Venue ·
+Volume One"); the Food & Beverage tile now mentions the bar and the Motherload Bloody
+(cooler rule untouched); gallery card + #outings lede mention the 200-guest venue offer.
+
+### Phosphor 2.1.1 has DEAD icon classes
+`ph-beer` **renders 0×0** — the class is listed in the stylesheet but the glyph is not
+in the loaded font. `ph-beer`, `ph-beer-fat`, `ph-cup-tilt`, `ph-mug-hot`, `ph-carafe`,
+`ph-cups`, `ph-glass-cocktail`, `ph-bottle` are all dead in 2.1.1. Working
+alternatives confirmed by rendering: `ph-martini`, `ph-wine`, `ph-champagne`,
+`ph-coffee`, `ph-cake`, `ph-gift`, `ph-crown`, `ph-medal`, `ph-trophy`,
+`ph-buildings`, `ph-house`, `ph-house-line`, `ph-fork-knife`.
+
+**Lesson:** a Phosphor icon that renders 0×0 is invisible but leaves its `<i>` in the
+flow, so the text next to it sits misaligned — it looks like a missing element, not a
+missing icon. Always measure the icon's rendered width (0 = dead class) rather than
+trusting that the class name is valid.
+
+### Award-card hierarchy
+1st place gets a brass border colour + 1px brass box-shadow ring + trophy icon; 2nd and
+3rd get medal icons. The extra ring is a **box-shadow, not a 2px border** — a thicker
+border pushes that card's content down 1px and knocks the "1st" out of line with its
+neighbours. All three rank labels align at 483px, titles at 534px. The
+"Volume One · Best of Weddings 2026" caption is ONE centred label above the row, not
+repeated per card (it read as an unfilled template). The per-card `.venue-award__src`
+rule went dead and was removed.
+
+Verified: 9 pages × 2 viewports = 18 rows, all HTTP 200, 0 broken images, 0 overflow,
+0 fonts under 12px. 0 contrast failures across 46 painted-pixel measurements.
+
 ## Site layout migration (2026-11-10)
 Converted to the `site/` standard: site files under `site/`, records at the repo root,
 and Cloudflare Pages `root_dir=site` with a **blank build command**.

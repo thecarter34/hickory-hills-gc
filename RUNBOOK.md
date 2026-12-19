@@ -3,7 +3,7 @@ workflow: v1
 name: Hickory Hills Gc
 type: prospect
 status: VERIFIED
-next: 'Polish pass shipped to branch feat/ui-ux-polish-pass (preview e021a4ff). Awaiting Josh review, then merge to dev / decide: pitch or drop'
+next: 'Live on dev. Branding + Google Maps shipped and reviewed by Josh. Open: pitch or drop, plus ask the club for their original vector logo artwork'
 blocker: none
 last_touched: '2026-12-19'
 repo: /workspace/clients/hickory-hills-gc

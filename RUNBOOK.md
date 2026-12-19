@@ -21,7 +21,7 @@ and Cloudflare Pages `root_dir=site` with a **blank build command**.
 - Homepage byte-identical before and after the move; the published tree is unchanged.
 
 ## UI/UX polish pass (2026-12-19)
-Branch `feat/ui-ux-polish-pass` · commit `1fb8097` · preview `https://e021a4ff.hickory-hills-gc.pages.dev`
+Branch `feat/ui-ux-polish-pass` · commits `1fb8097` + `a0fc747` · preview `https://237c65fd.hickory-hills-gc.pages.dev`
 **Not merged to `dev` yet — the canonical `hickory-hills-gc.pages.dev` still serves the pre-polish site.**
 
 ### QA receipt
@@ -71,9 +71,36 @@ Not shipped rather than shipped mangled.
 Unused source images moved to `assets-src/` (outside the published `site/` tree) so they
 no longer ship. Published image count: 4.
 
+### Content correctness (2026-12-19, commit `a0fc747`)
+Re-verified against the club's live site `golfhickoryhills.com/memberships`.
+**Never invent a client-facing fact** (WORKFLOW §2) — these were all live-site checks.
+
+| Found | Fix |
+|---|---|
+| Membership page showed only 6 tiers — Student ($275, 17 and under) and College & Tech School Student ($525, with ID) missing, though the homepage fineprint linked to them | all 8 club tiers now listed |
+| Guest-pass counts self-contradictory — page hero said "two 9-hole guest passes", Family/Couple/Senior Couple cards said "4 guest passes" | every tier now states the club's own wording: "2 guest passes per person (9-hr)" |
+| Membership hero lede invented a benefit ("priority entry to member events") that does not exist | replaced with the club's actual inclusions |
+| Homepage fineprint named tiers "College Student" / "Junior (≤17)" | renamed to "College & Tech School Student" / "Student (17 and under)" |
+| Young Adult ($975) reads as pricier than the featured Adult Single ($950) with no stated reason | it is $975 **because a cart is included** — reason now stated on the card |
+| Cart-rental fineprint vague | now states $500 individual / $800 couple, Young Adult the only tier including one |
+
+Event cards showed a `Sample / ···` date block that read as an unfinished TODO
+next to real photography. Restyled to a parchment stamp with a brass rule, a
+dot-prefixed SAMPLE label and a bordered TBA chip — a designed component
+rather than a dev comment. **No date is invented**; the page still says the
+entries are samples and to call the clubhouse for the real schedule.
+
+### Live preview verification (final)
+`https://237c65fd.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
+{1280×900, 393×852} returns HTTP 200 with **overflowX = 0**, exactly one
+`<main id="main">`, zero broken images, zero JS page errors.
+
 ### Not done (needs Josh)
 - Merge `feat/ui-ux-polish-pass` → `dev` (production deploy) — **awaiting approval**
 - A 4th distinct daytime course photo would let the gallery carry 3 photos + 1 card
 - The gallery sunset tile is atmosphere, not a readable green — the source JPEG's
   ground is genuinely blown out below the horizon; no amount of gamma recovers it.
   Needs a reshoot, not more post-processing.
+- The `2026 scorecard` gallery card links to `pages/rates` (the download list).
+  A real PDF/printable scorecard would be better, but the club only has a JPEG
+  scan of the printed card.

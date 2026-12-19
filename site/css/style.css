@@ -283,6 +283,8 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   border-radius: 2px;
 }
 .gallery__tile--wide { grid-column: span 3; }
+/* one photo plus two cards: the photo takes the full row */
+.gallery__grid > .gallery__tile--wide:first-child { grid-column: span 6; }
 .gallery__tile--wide + .gallery__tile { grid-column: span 3; }
 
 .gallery__tile img {
@@ -848,9 +850,13 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url('../images/hero-bridge.jpg');
+  background-color: var(--c-green-deep);
+  background-image: url('../images/hero-bridge-sm.jpg');
   background-size: cover;
   background-position: center 35%;
+}
+@media (min-width: 721px) {
+  .hero__bg { background-image: url('../images/hero-bridge.jpg'); }
 }
 /* The headline and the stat strip sit over the photo's bright band, so the
    overlay holds dark through the middle instead of thinning out. */
@@ -942,15 +948,15 @@ h4 { font-size: 1.15rem; font-weight: 500; }
    visible against green-deep (green-on-green measured 1.28:1, brass 2.26:1).
    Cream fill on green-deep is 13.3:1. */
 .conditions .btn--primary,
-.eclub .btn--brass,
-.hero .btn--brass {
+.eclub .btn--cream,
+.hero .btn--cream {
   background: var(--c-cream);
   color: var(--c-green-deep);
   border: 1px solid var(--c-cream);
 }
 .conditions .btn--primary:hover,
-.eclub .btn--brass:hover,
-.hero .btn--brass:hover {
+.eclub .btn--cream:hover,
+.hero .btn--cream:hover {
   background: #E4DCCB;
   color: var(--c-green-deep);
 }
@@ -961,11 +967,12 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   text-shadow: 0 1px 8px rgba(10, 22, 14, 0.6);
 }
 .btn--ghost:hover { background: rgba(245, 239, 227, 0.08); border-color: var(--c-cream); }
-.btn--brass { background: var(--c-brass-deep); color: var(--c-cream); }
-.btn--brass:hover { background: #5A4423; }
 
-.btn--primary, .btn--brass { /* solid on light backgrounds */
+.btn--primary { /* solid on light backgrounds */
   box-shadow: 0 6px 22px -10px rgba(20, 42, 29, 0.5);
+}
+.btn--cream { /* solid on dark surfaces - a dark shadow reads as depth on dark green */
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.5);
 }
 
 /* Hero stat strip */
@@ -1415,6 +1422,17 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 .tier__features i { color: var(--c-brass); margin-top: 2px; }
 
 .tier .btn { width: 100%; justify-content: center; }
+/* the featured tier card is deep green, so its CTA inverts to cream -
+   green on green measured 1.28:1 */
+.tier--featured .btn--primary {
+  background: var(--c-cream);
+  color: var(--c-green-deep);
+  border: 1px solid var(--c-cream);
+}
+.tier--featured .btn--primary:hover {
+  background: #E4DCCB;
+  color: var(--c-green-deep);
+}
 
 .tiers__fineprint {
   text-align: center;
@@ -1805,6 +1823,12 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   color: var(--c-stone);
   margin-bottom: 1.2rem;
 }
+.crumbs a {
+  display: inline-block;
+  padding: 0.3rem 0;
+  min-height: 24px;
+}
+
 .crumbs a { color: var(--c-green); }
 .crumbs span { margin: 0 0.5rem; }
 
@@ -1902,7 +1926,7 @@ p, li { text-wrap: pretty; }
   box-shadow: 0 20px 44px -20px rgba(20, 42, 29, 0.26);
 }
 .btn { transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease; }
-.btn--primary:hover, .btn--brass:hover { transform: translateY(-2px); }
+.btn--primary:hover, .btn--cream:hover { transform: translateY(-2px); }
 
 /* --- inline grid variants (replaces inline style overrides) ----------- */
 .split__features--single { grid-template-columns: 1fr; }
@@ -1926,7 +1950,8 @@ p, li { text-wrap: pretty; }
   .gallery__grid { grid-template-columns: 1fr; gap: 0.5rem; }
   .gallery__tile,
   .gallery__tile--wide,
-  .gallery__tile--wide + .gallery__tile { grid-column: 1 / -1; }
+  .gallery__tile--wide + .gallery__tile,
+  .gallery__grid > .gallery__tile--wide:first-child { grid-column: 1 / -1; }
   .gallery__card { min-height: 0; padding: 1.6rem 1.4rem; }
   .gallery__card-title { font-size: 1.45rem; }
 }

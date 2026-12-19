@@ -1210,6 +1210,14 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   align-items: center;
 }
 .split--reverse > .split__media { order: 2; }
+/* text-only variant: no photo available for this section, so the copy
+   takes the full width instead of forcing a mismatched image into a frame */
+.split--text-only {
+  grid-template-columns: 1fr;
+  max-width: 62ch;
+  margin: 0 auto;
+  text-align: left;
+}
 @media (max-width: 880px) {
   .split { grid-template-columns: 1fr; gap: 2rem; }
   .split--reverse > .split__media { order: 0; }

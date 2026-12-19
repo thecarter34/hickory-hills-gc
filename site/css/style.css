@@ -1288,6 +1288,10 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 @media (max-width: 880px) { .leagues__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .leagues__grid { grid-template-columns: 1fr; } }
 
+/* home page teaser shows 3 of 7 - no dangling empty 4th cell */
+.leagues__grid--teaser { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 720px) { .leagues__grid--teaser { grid-template-columns: 1fr; } }
+
 .league-card {
   background: white;
   padding: 1.8rem 1.4rem;
@@ -1633,11 +1637,10 @@ h4 { font-size: 1.15rem; font-weight: 500; }
    ------------------------------------------------------------------------- */
 
 .contact {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 0;
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
 }
-@media (max-width: 880px) { .contact { grid-template-columns: 1fr; } }
 
 .contact__info {
   background: var(--c-green-deep);
@@ -1672,6 +1675,21 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 }
 .contact-item .value a { border-bottom: 1px solid rgba(245, 239, 227, 0.3); }
 .contact-item .value a:hover { border-bottom-color: var(--c-brass-soft); }
+
+.contact__quick-lede {
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(245, 239, 227, 0.2);
+  color: rgba(245, 239, 227, 0.85);
+  font-size: 0.95rem;
+}
+.contact__quick-lede a {
+  color: var(--c-cream);
+  border-bottom: 1px solid rgba(245, 239, 227, 0.5);
+}
+.contact__quick-lede a:hover { border-bottom-color: var(--c-brass-soft); }
+.contact__info .events__all a { color: var(--c-cream); }
+.contact__info .events__all a:hover { color: var(--c-brass-soft); }
 
 .contact__map {
   background: var(--c-cream-2);

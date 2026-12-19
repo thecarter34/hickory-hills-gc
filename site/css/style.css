@@ -224,9 +224,11 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   inset: 0;
   z-index: 99;
   background: var(--c-cream);
-  padding: calc(var(--nav-h) + 1rem) 2rem 2rem;
+  padding: calc(var(--nav-h) + 1rem) 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   transform: translateY(-100%);
   visibility: hidden;
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),

@@ -19,7 +19,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hickory Hills GC | Eau Claire's Favorite 18-Hole Executive Course" />
   <meta property="og:description" content="18-hole executive length course on 100 stunning acres just 3 miles south of Eau Claire. Best in the Chippewa Valley for 19 years." />
-  <meta property="og:image" content="images/hero-bridge.jpg" />
+  <meta property="og:image" content="https://hickory-hills-gc.pages.dev/images/hero-bridge.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Hickory Hills GC" />
 
@@ -70,8 +71,12 @@
     "priceRange": "$$"
   }
   </script>
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
 
 <!-- ============================================================
      NAV
@@ -92,11 +97,11 @@
     <a href="https://foreupsoftware.com/index.php/booking/21836/9075#teetimes" class="nav__cta" target="_blank" rel="noopener">
       <i class="ph-fill ph-calendar-check"></i> Book a Tee Time
     </a>
-    <button class="nav__menu-btn" id="menuBtn" aria-label="Open menu"><i class="ph ph-list"></i></button>
+    <button class="nav__menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i class="ph ph-list"></i></button>
   </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <ul>
     <li><a href="#course">The Course</a></li>
     <li><a href="pages/events">Events</a></li>
@@ -175,7 +180,8 @@
 <!-- ============================================================
      COURSE GALLERY — every golf course site has one
      ============================================================ -->
-<section class="section gallery-section">
+<main id="main">
+  <section class="section gallery-section">
   <div class="container">
     <div class="section__head reveal">
       <div class="eyebrow">The Course</div>
@@ -183,25 +189,25 @@
     </div>
     <div class="gallery__grid reveal">
       <figure class="gallery__tile gallery__tile--wide">
-        <img src="images/greens.jpg" alt="Wooden arched bridge crossing a pond with manicured greens" loading="lazy" />
-        <figcaption>The signature arched bridge on the front nine.</figcaption>
-      </figure>
-      <figure class="gallery__tile">
-        <img src="images/course-wide.jpg" alt="Sunset over the course with silhouetted pines and a flagstick" loading="lazy" />
-        <figcaption>Sunset over the back nine.</figcaption>
-      </figure>
-      <figure class="gallery__tile">
-        <img src="images/hero-bridge.jpg" alt="The wooden footbridge over the front-nine pond" loading="lazy" />
-        <figcaption>The front-nine footbridge.</figcaption>
-      </figure>
-      <figure class="gallery__tile">
-        <img src="images/logo-hickory-bg.jpg" alt="Course property bordered by tall pines and sky" loading="lazy" />
-        <figcaption>Tree-lined course property.</figcaption>
+        <img src="images/gallery-hill.jpg" width="1400" height="872" alt="The timber footbridge crossing the front-nine pond, with the green and flagstick beyond" loading="lazy" />
+        <figcaption>The signature footbridge on the front nine.</figcaption>
       </figure>
       <figure class="gallery__tile gallery__tile--wide">
-        <img src="images/course-map.jpeg" alt="Course map showing all 18 holes laid out across the 100 acres" loading="lazy" />
-        <figcaption>Course map — all 18 holes on 100 acres.</figcaption>
+        <img src="images/gallery-sunset.jpg" width="1400" height="758" alt="The evening sky over the treeline at the back of the course" loading="lazy" />
+        <figcaption>Sunset over the back nine.</figcaption>
       </figure>
+      <a class="gallery__tile gallery__tile--wide gallery__card" href="pages/rates">
+        <span class="gallery__card-icon"><i class="ph-fill ph-map-trifold"></i></span>
+        <span class="gallery__card-title">Course map &amp; scorecard</span>
+        <span class="gallery__card-text">Hole-by-hole yardages, handicaps, par and local rules &mdash; the full 18.</span>
+        <span class="gallery__card-cta">See course info <i class="ph ph-arrow-right"></i></span>
+      </a>
+      <a class="gallery__tile gallery__tile--wide gallery__card gallery__card--alt" href="pages/rates">
+        <span class="gallery__card-icon"><i class="ph-fill ph-file-image"></i></span>
+        <span class="gallery__card-title">2026 scorecard</span>
+        <span class="gallery__card-text">Every yardage and handicap, printed exactly as the clubhouse keeps it.</span>
+        <span class="gallery__card-cta">Download the card <i class="ph ph-download-simple"></i></span>
+      </a>
     </div>
     <p class="gallery__note">
       Full scorecard layout (yardages, par, handicaps) available on the
@@ -278,7 +284,7 @@
   <div class="container">
     <div class="split">
       <div class="split__media reveal">
-        <img src="images/greens.jpg" alt="Rolling fairways at Hickory Hills GC" />
+        <img src="images/split-course.jpg" width="1000" height="1091" alt="Detail of the timber truss bridge reflected in the front-nine pond" loading="lazy" />
         <span class="badge">100 Acres · 3 mi South of Eau Claire</span>
       </div>
       <div class="split__text reveal">
@@ -594,7 +600,7 @@
   <div class="container">
     <div class="split split--reverse">
       <div class="split__media reveal">
-        <img src="images/greens.jpg" alt="A serene section of the course with the front nine in the background" />
+        <img src="images/split-junior.jpg" width="1000" height="728" alt="The flagstick on the green in golden evening light" loading="lazy" />
         <span class="badge">Ages 6–15 · Lessons + League</span>
       </div>
       <div class="split__text reveal">
@@ -655,7 +661,7 @@
     <div class="outings reveal">
       <div>
         <h3 style="color: var(--c-cream); font-size: 1.6rem; margin-bottom: 1.4rem;">What we help with</h3>
-        <ul class="split__features" style="grid-template-columns: 1fr;">
+        <ul class="split__features split__features--single">
           <li><i class="ph-bold ph-check"></i> Cart staging &amp; closest-to-pin markers</li>
           <li><i class="ph-bold ph-check"></i> Scorecards &amp; rules sheets for the field</li>
           <li><i class="ph-bold ph-check"></i> Boxed lunches or banquet dinner coordination</li>
@@ -895,6 +901,8 @@
 <!-- ============================================================
      FOOTER
      ============================================================ -->
+</main>
+
 <footer class="footer">
   <div class="container">
     <div class="pitch-banner">

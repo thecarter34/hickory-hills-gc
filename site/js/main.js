@@ -18,25 +18,36 @@
   const menuBtn = document.getElementById('menuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('is-open');
-      const icon = menuBtn.querySelector('i');
-      if (mobileMenu.classList.contains('is-open')) {
-        icon.classList.remove('ph-list'); icon.classList.add('ph-x');
-        document.body.style.overflow = 'hidden';
+    const icon = menuBtn.querySelector('i');
+    const setMenu = (open) => {
+      mobileMenu.classList.toggle('is-open', open);
+      mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      icon.classList.toggle('ph-x', open);
+      icon.classList.toggle('ph-list', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        const first = mobileMenu.querySelector('a');
+        if (first) first.focus();
       } else {
-        icon.classList.add('ph-list'); icon.classList.remove('ph-x');
-        document.body.style.overflow = '';
+        menuBtn.focus();
       }
+    };
+    setMenu(false);
+    menuBtn.addEventListener('click', () => {
+      setMenu(!mobileMenu.classList.contains('is-open'));
     });
     // Close when a link is clicked
     mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        mobileMenu.classList.remove('is-open');
-        menuBtn.querySelector('i').classList.add('ph-list');
-        menuBtn.querySelector('i').classList.remove('ph-x');
-        document.body.style.overflow = '';
-      });
+      a.addEventListener('click', () => setMenu(false));
+    });
+    // Escape closes, and so does returning to desktop width
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) setMenu(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && mobileMenu.classList.contains('is-open')) setMenu(false);
     });
   }
 

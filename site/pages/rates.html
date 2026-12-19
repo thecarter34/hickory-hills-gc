@@ -10,21 +10,26 @@
   <meta name="geo.placename" content="Eau Claire, Wisconsin" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Course Info & Rates | Hickory Hills GC" />
-  <meta property="og:image" content="../images/hero-bridge.jpg" />
+  <meta property="og:image" content="https://hickory-hills-gc.pages.dev/images/hero-bridge.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
   <link rel="icon" type="image/png" href="../images/logo-original-circle.png" />
   <link rel="stylesheet" href="../css/style.css" />
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to main content</a>
+
+
 <nav class="nav" id="nav">
   <div class="nav__inner">
-    <a href="../index.html" class="nav__logo"><img src="../images/logo-original-circle.png" alt="Hickory Hills GC" /></a>
+    <a href="../" class="nav__logo"><img src="../images/logo-original-circle.png" alt="Hickory Hills GC" /></a>
     <ul class="nav__links">
-      <li><a href="../index.html#course">The Course</a></li>
+      <li><a href="../#course">The Course</a></li>
       <li><a href="events">Events</a></li>
       <li><a href="leagues">Leagues</a></li>
       <li><a href="membership">Membership</a></li>
@@ -34,18 +39,18 @@
     <a href="https://foreupsoftware.com/index.php/booking/21836/9075#teetimes" class="nav__cta" target="_blank" rel="noopener">
       <i class="ph-fill ph-calendar-check"></i> Book a Tee Time
     </a>
-    <button class="nav__menu-btn" id="menuBtn" aria-label="Open menu"><i class="ph ph-list"></i></button>
+    <button class="nav__menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i class="ph ph-list"></i></button>
   </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <ul>
-    <li><a href="../index.html#course">The Course</a></li>
+    <li><a href="../#course">The Course</a></li>
     <li><a href="events">Events</a></li>
     <li><a href="leagues">Leagues</a></li>
     <li><a href="membership">Membership</a></li>
     <li><a href="outings">Outings</a></li>
-    <li><a href="rates">Course Info</a></li>
+    <li><a href="rates" aria-current="page">Course Info</a></li>
     <li><a href="junior">Junior Programs</a></li>
     <li><a href="contact">Contact &amp; Directions</a></li>
   </ul>
@@ -54,9 +59,10 @@
   </a>
 </div>
 
-<section class="page-hero">
+<main id="main">
+  <section class="page-hero">
   <div class="container">
-    <div class="crumbs"><a href="../index.html">Home</a><span>/</span>Course Info</div>
+    <div class="crumbs"><a href="../">Home</a><span>/</span>Course Info</div>
     <h1>Course Info &amp; <em>2026 Rates.</em></h1>
     <p class="lede">Yardages, rates, local rules, and a downloadable scorecard. Reasonable rates for a relaxing round — walk-ons welcome any time the clubhouse is open.</p>
   </div>
@@ -175,10 +181,10 @@
 
     <div class="tees">
       <div class="tees__card reveal">
-        <header class="tees__head tees__head--blue">
+        <div class="tees__head tees__head--blue">
           <span class="tees__name">Blue Tees</span>
           <span class="tees__meta">Slope 60.0 · Rating 98 · Total 4,195 yds</span>
-        </header>
+        </div>
         <ol class="tees__holes">
           <li><span>1</span>338</li>
           <li><span>2</span>158</li>
@@ -190,14 +196,14 @@
           <li><span>8</span>330</li>
           <li><span>9</span>334</li>
         </ol>
-        <footer class="tees__foot"><span>Front</span><strong>2,388</strong></footer>
+        <div class="tees__foot"><span>Front</span><strong>2,388</strong></div>
       </div>
 
       <div class="tees__card reveal">
-        <header class="tees__head tees__head--white">
+        <div class="tees__head tees__head--white">
           <span class="tees__name">White Tees</span>
           <span class="tees__meta">Slope 58.9 · Rating 91 · Total 3,979 yds</span>
-        </header>
+        </div>
         <ol class="tees__holes">
           <li><span>1</span>330</li>
           <li><span>2</span>146</li>
@@ -209,14 +215,14 @@
           <li><span>8</span>322</li>
           <li><span>9</span>317</li>
         </ol>
-        <footer class="tees__foot"><span>Front</span><strong>2,291</strong></footer>
+        <div class="tees__foot"><span>Front</span><strong>2,291</strong></div>
       </div>
 
       <div class="tees__card reveal">
-        <header class="tees__head tees__head--red">
+        <div class="tees__head tees__head--red">
           <span class="tees__name">Red Tees</span>
           <span class="tees__meta">Slope 59.5 · Rating 93 · Total 3,467 yds</span>
-        </header>
+        </div>
         <ol class="tees__holes">
           <li><span>1</span>284</li>
           <li><span>2</span>135</li>
@@ -228,7 +234,7 @@
           <li><span>8</span>277</li>
           <li><span>9</span>308</li>
         </ol>
-        <footer class="tees__foot"><span>Front</span><strong>2,013</strong></footer>
+        <div class="tees__foot"><span>Front</span><strong>2,013</strong></div>
       </div>
     </div>
 
@@ -311,6 +317,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="footer">
   <div class="container">

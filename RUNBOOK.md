@@ -14,6 +14,102 @@ slug: hickory-hills-gc
 ## Context
 Mockup site for Hickory Hills Gc. Records live in this repo; the published site lives under `site/`.
 
+## Branch state (2026-12-19) — consolidated to `dev`
+All work is merged into `dev` (the CF Pages production branch) and pushed. **Every
+feature branch has been deleted locally and on GitHub** — `feat/ui-ux-polish-pass`,
+`feat/premium-polish-pass` and `chore/runbook-frontmatter-2026-12-17` are all gone.
+The repo is now `dev` + `origin/dev` only.
+
+`dev` tip at session close: `4c9c7d2` (stats-grid divider fix).
+Shipped commits this session: `7c9eca3` (Google Maps), `27aebfc` (brand asset set),
+`a3af536` (og/twitter meta), `0c6c948` + `9b7174a` (premium polish pass),
+`2b365e0` (junior photo), `2879505` (footer tee sheet), `7fd205c` (ghost button),
+`dfc7613` (homepage duplicates), `c32a370` (mobile menu CTA), `4c9c7d2` (stats grid).
+
+**Deploy flow:** CF Pages production branch is `dev`. Pushing to `dev` redeploys
+production directly. The repo's GitHub rules require a PR, so pushes are made with
+the bypass rule — Josh has been told this and accepted it for this repo.
+
+## Premium polish pass + dedup (2026-12-19)
+Branch `feat/premium-polish-pass`, merged to `dev` and shipped.
+
+**CTA contrast inversion.** Three CTAs on dark surfaces were failing WCAG AA badly
+(`/ season` on the featured membership tier, the "Most Popular" badge, the ghost
+button on the hero). Dark green fill on dark green was 1.28:1. Fixed by inverting to
+a cream fill with dark ink, scoped to `.btn--cream` — every CTA on a dark surface now
+measures **13.3:1–14.0:1** by pixel sampling, not computed styles.
+
+**Fabricated data removed.** The per-tee "Slope 60.0 / Rating 98" chips did not exist
+on the club's printed scorecard or on `golfhickoryhills.com`. Replaced with **Par 63**,
+which the club publishes. Exact tee yardage totals (Blue 4,195 / White 3,979 / Red
+3,467) are kept — those are real. The club-level **Slope 60.5 / Rating 96** IS
+published on their own Course Info page and was retained.
+
+**Homepage duplication audit.** Josh asked whether the homepage just duplicated the
+subpages. Audited every section against its subpage: most are intentional teasers
+(partial content + a link to the full page) and were left alone. Two were not:
+- **Leagues** — all 8 leagues verbatim, identical to `pages/leagues.html`. Cut to 3
+  representative cards + a link to the full 7-league schedule.
+- **Contact** — the full staff directory AND a duplicate Google Maps iframe. Cut to
+  phone + email + a link to the Contact page; the embedded map was dropped entirely
+  (it duplicated a third-party iframe load on every homepage visit).
+
+Homepage height 20,693px → **19,208px** (24.5 → 22.8 phone-screens).
+
+Three bugs caught while building that: an inline-style patch left `.contact__info`
+unclosed (caught by running Python's `html.parser` over the file, 0 errors — not by
+eyeballing); `.events__all a` and the new contact links had no dark-surface colour
+rule and would have rendered default browser blue (fixed, pixel-verified at 13.3:1);
+and the leagues teaser's 4-column grid left one cell empty with only 3 cards (added
+a 3-column `--teaser` variant scoped to the homepage, leaving `pages/leagues.html`
+untouched).
+
+## Mobile menu CTA unreachable (2026-12-19, commit `c32a370`)
+Josh reported the mobile menu cut off at the bottom. It was worse than "cut off":
+`.mobile-menu` had `overflow-y: visible` and a fixed `inset: 0` with no scroll, and
+its content is **835px** tall (8 links + the CTA). On any viewport shorter than that —
+which is most real phones once the browser address bar is accounted for — the
+**Book a Tee Time button rendered entirely below the visible area with no way to
+reach it**. Measured: on an iPhone SE (667px) and a 700px viewport simulating the
+address bar, the button sat at 761–835px, past the bottom edge.
+
+Fixed with `overflow-y: auto` + `-webkit-overflow-scrolling: touch`, and
+`padding-bottom` now adds `env(safe-area-inset-bottom)` so it clears the home
+indicator on notched phones. Verified reachable after scrolling on both previously
+broken cases; on a full-height viewport there is still no scrollbar and nothing is
+cut off.
+
+**Lesson:** a fixed full-height overlay MUST scroll. Test mobile overlays at a
+**667px** viewport (and at 700px to simulate browser chrome), not just at 844px —
+844px hides this bug entirely.
+
+## Stats strip divider bug (2026-12-19, commit `4c9c7d2`)
+Josh flagged the course-stats strip (Par / Holes / Slope-Rating / Tee Sets / Acres) —
+the dividing lines did not connect, showing segmented per-row rules and an empty
+sixth cell.
+
+**Root cause:** `.facts__grid` drew dividers with `border-right` on every cell plus
+hand-written `nth-child` overrides per breakpoint, each tuned for one column count.
+With 5 items in 3 columns the last row has 2 cells, so rules correct for 5 columns
+became wrong at 3 and 2 — leaving floating segments and a hole.
+
+**Fix:** replaced the hand-tuned borders with the **gap + background** pattern this
+codebase already uses for `.leagues__grid` — `gap: 1px` over a `--c-rule` background
+with each cell painted `--c-cream-2`. The grid draws its own dividers, so they stay
+continuous and aligned at any column count with no `nth-child` math to get wrong.
+Added `.facts__item:last-child { grid-column: span 2 }` below 880px so the fifth cell
+spans the leftover columns instead of leaving a hole. Moved the 880px breakpoint from
+3 columns to 2 so mobile and tablet share one shape (2+2+1) and both render as a
+fully connected table.
+
+**Lesson:** per-cell `nth-child` borders in a grid are a per-breakpoint bug factory.
+Use `gap` + background — the grid then renders correct dividers at every width with
+no overrides to maintain. Same pattern as `.leagues__grid`.
+
+Checked the other ruled grids for the same class: the hero stat strip is 4 items in 4
+columns and its 2×2 mobile fallback is already correct; no other grid draws
+dividers per cell.
+
 ## Site layout migration (2026-11-10)
 Converted to the `site/` standard: site files under `site/`, records at the repo root,
 and Cloudflare Pages `root_dir=site` with a **blank build command**.
@@ -24,8 +120,9 @@ and Cloudflare Pages `root_dir=site` with a **blank build command**.
 Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6`, `d966a7d`, `0882070`, `8b105bb`, `80dd952` · preview `https://68c1505e.hickory-hills-gc.pages.dev`
 **Merged to `dev` and live** — `feat/ui-ux-polish-pass` fast-forwarded into `dev`
 on 2026-12-19. The canonical `hickory-hills-gc.pages.dev` now serves the polished
-site, the vector branding and the Google Maps embed. Branches `dev` and
-`feat/ui-ux-polish-pass` are both at `da69e0f`.
+site, the vector branding and the Google Maps embed. That branch has since been
+deleted locally and on GitHub; `dev` has moved well past `da69e0f` (see
+"Branch state" at the top of this file for the current tip).
 
 ### QA receipt
 Audit: Playwright over all 8 pages × {1280×900 desktop, 393×852 iPhone 15 Pro}.

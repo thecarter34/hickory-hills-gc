@@ -21,7 +21,7 @@ and Cloudflare Pages `root_dir=site` with a **blank build command**.
 - Homepage byte-identical before and after the move; the published tree is unchanged.
 
 ## UI/UX polish pass (2026-12-19)
-Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6`, `d966a7d`, `0882070`, `8b105bb` · preview `https://97acaf25.hickory-hills-gc.pages.dev`
+Branch `feat/ui-ux-polish-pass` · commits `1fb8097`, `a0fc747`, `8b5daa6`, `d966a7d`, `0882070`, `8b105bb`, `80dd952` · preview `https://68c1505e.hickory-hills-gc.pages.dev`
 **Not merged to `dev` yet — the canonical `hickory-hills-gc.pages.dev` still serves the pre-polish site.**
 
 ### QA receipt
@@ -91,7 +91,7 @@ rather than a dev comment. **No date is invented**; the page still says the
 entries are samples and to call the clubhouse for the real schedule.
 
 ### Live preview verification (final)
-`https://97acaf25.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
+`https://68c1505e.hickory-hills-gc.pages.dev` — **16/16 pass**: every page ×
 {1280×900, 393×852} returns HTTP 200 with **overflowX = 0**, exactly one
 `<main id="main">`, zero broken images, zero JS page errors.
 
@@ -182,6 +182,19 @@ does.
 **Verified:** 16/16 pages x viewports (200, stylesheets loaded, 0 broken
 images, 0 overflow, 0 clipped cards, 0 JS errors), 0 pixel-true contrast
 failures, 0 upscaled images, HTML parses clean on all 8 files.
+
+### Duplicate logo removed (2026-12-19, commit `80dd952`)
+Josh flagged the logo appearing twice on first load: once in the nav bar
+(correct - the fixed header identity) and again directly below it inside the
+hero, stacked on the same photo. Removed the hero copy of the logo image;
+kept the location eyebrow ("Eau Claire, Wisconsin / 100 Acres...") as its own
+line - the gold rule already lived on the text (`border-left`), so it reads
+complete without an image next to it. The footer logo (far below the fold,
+standard brand-mark placement) is untouched and correct.
+
+Verified: exactly 1 logo visible above the fold on the homepage, 16/16 pages
+x viewports otherwise unaffected (200, 0 overflow, 0 broken images, 0 JS
+errors, stylesheets loaded).
 
 ### Not done (needs Josh)
 - Merge `feat/ui-ux-polish-pass` → `dev` (production deploy) — **awaiting approval**

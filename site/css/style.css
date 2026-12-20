@@ -1056,22 +1056,52 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   0%, 100% { box-shadow: 0 0 0 4px rgba(46, 166, 110, 0.18); }
   50%      { box-shadow: 0 0 0 8px rgba(46, 166, 110, 0.05); }
 }
+/* Five awards. A flex-wrap broke them into a ragged 3+2 triangle, so this is an
+   explicit 5-column grid: every award gets an equal cell and the strip stays a
+   rectangle at any width. Below 1100px it becomes 3 columns, then 2, then 1. */
 .awards__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1.6rem;
+  gap: 1.2rem 1rem;
   font-family: var(--f-body);
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-green);
 }
+@media (max-width: 1100px) { .awards__inner { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .awards__inner { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .awards__inner { grid-template-columns: 1fr; } }
 .awards__item {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.8rem;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  text-align: center;
+  line-height: 1.35;
+}
+/* Every label gets a two-line box so the icons above them share one baseline —
+   otherwise a one-line label and a two-line label sit at different heights and
+   the row reads as a ragged edge. The inner .awards__label-text keeps the
+   "1st"/"19" figures inline with their words; without it the strong element
+   becomes its own flex item and the figure drifts off the text. */
+.awards__item > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A fixed height, not min-height: the "1st"/"19" figures are 1.4rem display
+     type and inflate their line box, so a two-line label came out taller than a
+     one-line one and the icons above them drifted apart. */
+  height: 3.1rem;
+  width: 100%;
+}
+.awards__item strong {
+  line-height: 1;
+}
+.awards__label-text {
+  display: block;
 }
 .awards__item i {
   color: var(--c-brass);
@@ -2265,7 +2295,22 @@ p, li { text-wrap: pretty; }
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
-@media (max-width: 760px) { .venue-awards { grid-template-columns: 1fr; } }
+/* the two event-venue wins sit side by side, not in a 3-wide row with a hole */
+.venue-awards--two {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 62rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 760px) {
+  .venue-awards, .venue-awards--two { grid-template-columns: 1fr; }
+}
+.venue-award__note {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--c-stone);
+}
 
 .venue-award {
   border: 1px solid var(--c-rule);

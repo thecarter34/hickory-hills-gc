@@ -1032,18 +1032,18 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 
 .awards-block__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.4rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.8rem;
 }
-@media (max-width: 900px) { .awards-block__grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .awards-block__grid { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .awards-block__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .awards-block__grid { grid-template-columns: repeat(2, 1fr); } }
 
 .awards-block__card {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 2rem 1.4rem 1.8rem;
+  padding: 1.3rem 1.1rem 1.2rem;
   background: var(--c-cream);
   border: 1px solid var(--c-rule);
 }
@@ -1056,18 +1056,18 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   box-shadow: 0 0 0 1px var(--c-brass), 0 12px 30px -18px rgba(0, 0, 0, 0.45);
 }
 .awards-block__icon {
-  font-size: 2.2rem;
+  font-size: 1.6rem;
   line-height: 1;
   color: var(--c-brass-deep);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.55rem;
 }
 .awards-block__place {
   font-family: var(--f-display);
   font-style: italic;
-  font-size: 2.4rem;
+  font-size: 1.7rem;
   line-height: 1;
   color: var(--c-green-deep);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 .awards-block__card--first .awards-block__place { color: var(--c-brass-deep); }
 .awards-block__title {
@@ -1119,7 +1119,7 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 @media (max-width: 900px) { .clubhouse__grid { grid-template-columns: 1fr; } }
 
 .clubhouse__card {
-  padding: 2rem 1.6rem;
+  padding: 1.3rem 1.2rem;
   background: var(--c-cream);
   border-top: 3px solid var(--c-brass);
 }
@@ -1128,10 +1128,10 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   border-top-color: var(--c-brass-soft);
 }
 .clubhouse__icon {
-  font-size: 2.2rem;
+  font-size: 1.6rem;
   line-height: 1;
   color: var(--c-brass);
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
 }
 .clubhouse__card--feature .clubhouse__icon { color: var(--c-brass-soft); }
 .clubhouse__tag {

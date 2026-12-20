@@ -182,6 +182,59 @@ Three separate bugs hit while fixing it — all three would have shipped as a
 **Lesson:** when a flex child must stay inline with its siblings, wrap it.
 Making the parent a flex container turns every child into a flex item.
 
+## Awards + Clubhouse sections on the homepage (2026-12-19, commit `7aa5333`)
+Josh could not find the awards or the Bloody Mary on the site. Both were real
+but effectively invisible:
+
+- The awards were a thin 5-item strip 8% down a 12,500px page; the detailed
+  cards were only on the Outings page 37% down. Nothing on the homepage said
+  "1st place" in a readable way.
+- The Bloody Mary was one sentence in a policies tile 83% down, sitting
+  between Dress Code, Payment, and Pro Shop. Their current site has **NO food
+  or bar content at all**, so it was a real differentiator buried in a footnote.
+
+**What shipped:**
+- The strip is replaced by a full **awards section** at the top of `<main>`
+  (y=976px desktop, 1033px mobile) with all six verified placements as cards:
+  1st Best Golf Course, 1st Best Special Event Venue Large, 1st Best Special
+  Event Venue Small, 1st Best Rehearsal Dinner Venue, 2nd Best Venue for a
+  Wedding Reception, 3rd Best Wedding Venue. All FOUR first-place cards get
+  the same brass border + ring + trophy treatment (measured: placeColor
+  rgb(111,83,48), brass border, brass ring on all four; 2nd/3rd rgb(20,42,29)
+  with no ring).
+- New **Clubhouse & Bar** section right after it (y=1922px): the Motherload
+  Bloody as a dark-green feature card, plus the clubhouse and the on-course
+  bar. Sources: Volume One's 2026 Best Bloody Mary writeup (which stops by
+  Hickory Hills and tells readers to ORDER the Motherload — it never claims a
+  win, because Big T's Saloon won that category in 2026) and the club's own
+  group-event-facilities page for Full Bar, Limited Food Menu, Beverage Cart,
+  and catering.
+- Lede says "four of them first place" — the card count is four, not two.
+- Dead CSS removed with the strip: `.awards`, `.awards__status`,
+  `.awards__dot`, `.awards__inner`, `.awards__item`, `.awards__label-text`,
+  and the `.awards__dot` keyframe reference in the reduced-motion block.
+
+### Two image dimension mismatches fixed (layout shift)
+`gallery-hill.jpg` declared 1400x872 but is 1400x788. `split-course.jpg`
+declared 1000x1091 but is 1000x1250 — the events page already had that one
+right at 1000x1250, which is how the discrepancy was spotted.
+
+### The QA harness was reporting a false positive
+`wed_verify.py` counted any image with `naturalWidth === 0` as broken. A lazy
+image below the fold has `naturalWidth 0` until it scrolls into view, so
+every below-fold image read as broken and the homepage "failed" 2 rows. The
+harness now forces `loading=eager` and scrolls the page before counting, and
+also checks declared-vs-actual dimensions. 18/18 rows clean.
+
+**Lesson:** a broken-image check that does not scroll is measuring lazy
+loading, not breakage. Verify a suspect image by scrolling it into view
+before concluding it is broken.
+
+Verified: 18/18 page x viewport rows clean (HTTP 200, 0 broken images, 0
+horizontal overflow, 0 fonts under 12px, 0 dimension drift). 100 contrast
+checks on the new elements at 1440 and 390, 0 failures. HTML parses with 0
+structural errors on all 9 pages. CSS braces balanced (542/542).
+
 ## Gift cards page (2026-12-19, commit `705d8b2`)
 New `site/pages/gift-cards.html`. Source of truth: the club's own holiday gift-card
 flyer (Josh supplied a photo of it) — $50 card comes with a FREE 9-hole certificate,

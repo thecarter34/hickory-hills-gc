@@ -2,10 +2,10 @@
 workflow: v1
 name: Hickory Hills Gc
 type: prospect
-status: VERIFIED
-next: 'Pitch DRAFTED to Megan Bechel (pitch-2026-12-19.md) - awaiting Josh approval to send. Also open: ask the club for their original vector logo artwork'
+status: PITCHED
+next: 'Pitch SENT to Megan Bechel 2026-12-20 15:08 CST (eventshhgc@gmail.com). Follow-up cron hickory-hills-gc-pitch-followup (job 2d2f48be69ed, Mondays 9:30am) watches for a reply and DRAFTS a bump - never sends. If she replies: pricing is $1,000 build + free family membership, no monthly bill; $100/mo only if she asks. Also open: ask the club for their original vector logo artwork'
 blocker: none
-last_touched: '2026-12-19'
+last_touched: '2026-12-20'
 repo: /workspace/clients/hickory-hills-gc
 deploy: https://hickory-hills-gc.pages.dev
 slug: hickory-hills-gc
@@ -206,9 +206,12 @@ Verified: 18/18 page x viewport rows clean, 0 structural HTML errors, CSS
 braces balanced (540/540), badge loads and renders at 84×84 on both desktop
 and mobile with no overflow.
 
-## Pitch draft to Megan Bechel (2026-12-19, commit `a591083`)
-`pitch-2026-12-19.md` at the repo root. **DRAFT ONLY — NOT SENT.** Josh
-approves the body before it goes (WORKFLOW.md §5).
+## Pitch to Megan Bechel (2026-12-19, commit `a591083`) — **SENT 2026-12-20 15:08 CST**
+`pitch-2026-12-19.md` at the repo root. Josh reviewed the body, then sent it
+himself from the Gmail draft: From `Josh Carter <support@jjctech.net>` to
+`eventshhgc@gmail.com`, subject "Hickory Hills website mockup". Verified in
+Sent Mail (1 message, Message-ID `CACi3-Fg12=9cmSMaU8sRcO2jrFXpgn1rrntXaX=zJFumJW98Gg@mail.gmail.com`).
+It was drafted and parked as a Gmail draft first — never auto-sent (WORKFLOW.md §5).
 
 **Who Megan is:** Group Outings and Banquet Facilities Personnel. **John Norby
 is the General Manager**, Darlene Junker the Superintendent. Megan's inbox is
@@ -388,11 +391,15 @@ Verified: 18/18 page x viewport rows clean, HTML 0 structural errors, CSS
 braces balanced (539/539), all 6 trimmed-section links resolve 200, 6 real
 `tel:` hrefs confirmed and 0 literal placeholders.
 
-## Pitch email — saved as a GMAIL DRAFT, NOT sent (2026-12-19/20)
+## Pitch email — drafted as a GMAIL DRAFT, then SENT by Josh (2026-12-19/20)
 Josh's instruction: **"Don't send right away. Put in drafts."** The pitch to
-Megan Bechel sits in `littlecarter21@gmail.com`'s Gmail Drafts, addressed to
-`eventshhgc@gmail.com` (the club's events inbox — routes to her). Josh
-reviews and sends it from the Gmail web UI.
+Megan Bechel was parked in `littlecarter21@gmail.com`'s Gmail Drafts, addressed
+to `eventshhgc@gmail.com` (the club's events inbox — routes to her). He
+reviewed it and **sent it himself from the Gmail web UI on 2026-12-20 at
+15:08 CST** — verified in Sent Mail. The body was updated once more before he
+sent it (the gift card bullet, to match the standalone-cards restructure).
+
+Draft details (for the record):
 
 - Subject `Hickory Hills website mockup` · From `Josh Carter <support@jjctech.net>`
 - Message-ID `<179779927900.1250661.18095452148953825063@jjctech.net>` ·
@@ -457,20 +464,83 @@ details will be emailed to you immediately."* The page is an Angular SPA behind
 a login gate that 403s a headless browser — **ask Josh for a screenshot rather
 than trying to scrape it.**
 
-Two site fixes came out of it:
+Three site fixes came out of it (all later superseded by the standalone-cards
+restructure below — kept here for the trail):
 - Mockup gift card page now states "$25 cards and custom amounts are available
   too" (it implied $50 was the floor).
 - "How to Get One" step 3 was "Collect at the clubhouse" — wrong for an ONLINE
   order, since you never collect anything, it's emailed. Now "Get it your way":
   online = emailed immediately; phone = ready at the clubhouse.
-- The two $50/$100 tiles stay the headline pair (those carry the free
-  certificate); $25 is stated in the note, not as a third tile.
+- The two $50/$100 tiles were the headline pair (those carry the free
+  certificate); $25 was stated in the note, not as a third tile. **Superseded:**
+  all three are now standalone tiles, $25 first, per Josh ("are you not going
+  to make the website start at $25?").
+
+## Homepage section-head alignment (2026-12-20, commit `8ea789c`)
+Josh: *"on the main page why is some stuff left aligned and most centered"*,
+then *"specific. public play section im looking at"*.
+
+Two separate defects:
+1. Six of eight section heads used `.section__head--center`; **Public Play
+   (rates)** and **gallery** used the plain `.section__head`, so they read as
+   leftovers. Both now use `--center`.
+2. Public Play's lede had inline `style="margin-top: 1rem"` while every other
+   centered section used `style="margin: 1rem auto 0"`. With `max-width:
+   560px` and no auto side margins, the lede box sat hard against the
+   container's left edge while its text centered *inside* that box — heading
+   at page center, body copy **328px to its left**, same section.
+   `text-align: center` alone does not center a max-width block; it needs
+   `margin-left/right: auto`.
+
+Verified by measurement, not eyeball: every section head's eyebrow, h2 and
+lede measures **0px offset from the page's horizontal center** — 8/8 sections,
+and 0 off-center elements site-wide (audited every `p`/`.lede`/`h2`/`h3`/
+`.eyebrow` with `text-align:center`). Clean at 390px, 768px, 1440px.
+
+Note: a vision read called a long *centered* paragraph "left-aligned" (a long
+centered line starts at the container edge, so it reads that way in a crop).
+Measure alignment numerically — don't trust a vision read on it.
+
+## Follow-up: what happens now (2026-12-20, status → `PITCHED`)
+The pitch went out at 15:08 CST. Per WORKFLOW.md §7 a `PITCHED` prospect needs a
+follow-up watcher, so one is set up.
+
+**Cron:** `hickory-hills-gc-pitch-followup`, job id **`2d2f48be69ed`**,
+Mondays 09:30 America/Chicago, delivering to origin/inbox.
+- Runs `/root/.hermes/scripts/hickory-pitch-followup.sh`, a thin wrapper over
+  the canonical `pitch-followup-check.py` — do not write a second checker.
+- Args baked into the wrapper: `--from eventshhgc@gmail.com --since 20-Dec-2026
+  --subject 'Re: Hickory Hills website mockup' --mockup-url
+  https://hickory-hills-gc.pages.dev --fb-note 'no pressure' --in-reply-to
+  '<CACi3-Fg12=9cmSMaU8sRcO2jrFXpgn1rrntXaX=zJFumJW98Gg@mail.gmail.com>' --draft`.
+  The `--in-reply-to` threads the bump under the original pitch so the subject
+  "Re:" is honest. **`--fb-note` is overridden on purpose** — the script's
+  default claims "I also sent you a message over on Facebook", and no Facebook
+  message was sent. That default would have put a false statement in a draft
+  Josh could have sent.
+- **DRAFTS ONLY — it never sends.** With no reply it appends a bump to Josh's
+  Gmail Drafts; Josh reviews and sends from the web UI. With a reply it reports
+  the reply and drafts nothing. A degraded mailbox read exits 2 and is reported
+  as UNKNOWN, never as silence.
+- Pause with `hermes cron pause 2d2f48be69ed` if the weekly bump drafts pile
+  up faster than Josh sends them.
+
+**When Megan replies:** pricing is $1,000 build + free family membership
+covering maintenance, no separate monthly bill. $100/month comes only if she
+asks. The email's open ask was what they pay TwinCitiesGolf.com and what else
+TCG handles for them — if it's a bundled fee, Josh is replacing a marketing
+bundle, not a website, and the reply should address that.
 
 ## Gift cards page (2026-12-19, commit `705d8b2`)
-New `site/pages/gift-cards.html`. Source of truth: the club's own holiday gift-card
-flyer (Josh supplied a photo of it) — $50 card comes with a FREE 9-hole certificate,
-$100 card with a FREE 18-hole certificate; punch card BOGO 25% off; Adult/Senior/
-Couple/Family membership includes a free $50 card, College/Junior a free $25 card.
+New `site/pages/gift-cards.html`. The flyer Josh supplied (2026-12-19) was the
+original source for the terms below — **but those terms are HOLIDAY PROMOS,
+not standing offers** (see the standalone-cards section above). For the record,
+what the flyer said: $50 card comes with a FREE 9-hole certificate, $100 card
+with a FREE 18-hole certificate; punch card BOGO 25% off; and a free gift card
+with membership. **The membership-gift-card line was CUT from the site** — it
+was uncorroborated by the club's own site and used tier names that don't
+exist. The certificate and punch card terms survive only inside the labelled
+"Seasonal / The holiday extras" section.
 
 **CORRECTED (2026-12-19, later that night):** the "no online purchase" line
 above was **wrong**. Josh confirmed gift cards CAN be bought online through

@@ -110,6 +110,44 @@ Checked the other ruled grids for the same class: the hero stat strip is 4 items
 columns and its 2×2 mobile fallback is already correct; no other grid draws
 dividers per cell.
 
+## Volume One badge + AI-slop audit (2026-12-19, commit `54dd7b4`)
+Josh's ask: add the Chippewa Valley "voted best" badge if it would look nice,
+and do a final polish pass removing any AI slop.
+
+**Badge:** used the real Volume One "Best of the Chippewa Valley" reader-poll
+graphic, pulled from `/workspace/clients/beauty_and_blendz/site/images/
+best-of-chippewa-valley.png` (confirmed generic — no business name baked in —
+by vision read before reuse). First attempt was a hand-built SVG seal with
+circular `textPath`; rejected after the bottom-arc text collided and clipped
+("19 Years Running" + "CHIPPEWA VALLEY" on the same radius, no vertical
+offset) — and even fixed, it would have been a fabricated badge. Josh
+redirected to the real asset instead.
+
+**Placement:** tried the hero photo first (top-right corner, the classic
+trust-badge overlay) — vision caught that the badge's native yellow/red/blue
+clashed against the hero's quiet green/cream/brass palette ("a sticker from a
+different brand kit"). Moved to the top of the Awards section instead — its
+actual semantic home, since it's literally the poll the six award cards cite
+— on a plain parchment background rather than a busy photo. Light
+`saturate(0.82) brightness(0.98)` softens it without erasing the
+externally-issued look (third-party badges are SUPPOSED to carry their own
+colors — that's what makes them credible, not a flaw to fix).
+
+**AI-slop audit:** grepped for stock filler phrases (nestled, unlock, elevate,
+unparalleled, game-changer, seamless, etc), emoji, and backdrop-filter/
+glassmorphism overuse. Zero matches on all three — the copy was already
+clean, nothing to cut.
+
+**QA harness fix:** the local dimension-drift check flagged any image whose
+declared width/height attribute didn't match its natural pixel size — but a
+deliberately downscaled badge (140×140 source declared 100×100, same aspect
+ratio) is correct intrinsic-size-hinting practice, not a bug. Fixed to check
+aspect-RATIO drift instead of absolute dimension drift.
+
+Verified: 18/18 page x viewport rows clean, 0 structural HTML errors, CSS
+braces balanced (540/540), badge loads and renders at 84×84 on both desktop
+and mobile with no overflow.
+
 ## Pitch draft to Megan Bechel (2026-12-19, commit `a591083`)
 `pitch-2026-12-19.md` at the repo root. **DRAFT ONLY — NOT SENT.** Josh
 approves the body before it goes (WORKFLOW.md §5).

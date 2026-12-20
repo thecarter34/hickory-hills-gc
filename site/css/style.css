@@ -246,6 +246,11 @@ h4 { font-size: 1.15rem; font-weight: 500; }
   flex-direction: column;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  /* Without this, flicking past the top or bottom of the open menu on iOS
+     Safari "leaks" the scroll gesture through to the page behind it, so the
+     background rubber-bands/bounces while the menu is supposed to be a
+     fixed, contained overlay. */
+  overscroll-behavior-y: contain;
   transform: translateY(-100%);
   visibility: hidden;
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
@@ -857,6 +862,13 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 .hero {
   position: relative;
   min-height: 92vh;
+  /* 92dvh (dynamic viewport height) tracks the actual visible area as
+     Safari/Chrome's address bar collapses during the first scroll. Plain
+     vh is locked to the browser chrome's expanded state, so the hero's
+     height visibly jumps/jitters the instant a mobile user starts
+     scrolling. dvh fixes that; the vh line above is the fallback for
+     browsers that don't support dvh yet. */
+  min-height: 92dvh;
   display: flex;
   align-items: flex-end;
   padding: var(--s-6) 0 var(--s-5);

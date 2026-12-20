@@ -110,6 +110,30 @@ Checked the other ruled grids for the same class: the hero stat strip is 4 items
 columns and its 2×2 mobile fallback is already correct; no other grid draws
 dividers per cell.
 
+## Leagues above Events, merged (2026-12-19, commit `b53a7f5`)
+Josh's ask: put weekly leagues above events, and collapse the two into one
+section that still links out to the leagues page (and the events page).
+
+Was two separate sections — Events 482px + Leagues 757px, 1,239px combined.
+Now one "Leagues & Events" section at 585px, leagues-first: the headline and
+first body sentence are about leagues, events is the second sentence and
+second link. Two distinct stacked links rather than one doing double duty —
+"Full league schedule, all 7 leagues" and "See the full events calendar."
+The 3-card league-card grid came off the homepage (same cards live on
+`pages/leagues.html`) to match the rest of the homepage's teaser pattern.
+
+Dead CSS removed: `.events__grid`, `.events` (bg-only rule, its section id
+no longer exists on the homepage), `.leagues__grid--teaser`. Confirmed
+`pages/events.html` and `pages/leagues.html` keep their own `.event-card`,
+`.league-card`, and base `.leagues__grid` rules — none of those are dead.
+
+Total homepage height: 10,695px → 10,175px.
+
+Verified: 18/18 page x viewport rows clean, 0 structural HTML errors, CSS
+braces balanced (533/533), both links resolve 200, `tel:` href re-verified
+as real digits with 0 literal placeholders. Confirmed live section order
+on production (clubhouse → leagues → membership).
+
 ## Volume One badge + AI-slop audit (2026-12-19, commit `54dd7b4`)
 Josh's ask: add the Chippewa Valley "voted best" badge if it would look nice,
 and do a final polish pass removing any AI slop.

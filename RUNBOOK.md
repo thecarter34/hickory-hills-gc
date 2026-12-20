@@ -235,6 +235,63 @@ horizontal overflow, 0 fonts under 12px, 0 dimension drift). 100 contrast
 checks on the new elements at 1440 and 390, 0 failures. HTML parses with 0
 structural errors on all 9 pages. CSS braces balanced (542/542).
 
+## Homepage reorder — golf-forward (2026-12-19, commit `19bdd2f`)
+Josh's call: the site should lead with golf, not awards and the bar. The
+previous order put two full content sections between the hero and any golf
+content at all:
+
+Hero → **Awards (946px)** → **Clubhouse (717px)** → Gallery → Conditions →
+Facts → Course → Events...
+
+Combined the two new sections were 1,663px — nearly double the hero — with
+zero course photos or copy in between. Reordered to:
+
+Hero → Gallery → Conditions → Facts → Course → **Awards (620px)** →
+**Clubhouse (614px)** → Events...
+
+Golf content now leads every time. Also shrank both sections by ~26%
+combined (1,663px → 1,234px) so they read as supporting credibility rather
+than headline features: the awards grid went 3 columns to 6 (one row on
+desktop instead of two), card padding and icon/numeral sizes cut roughly
+30%, both sections switched from `.section` (6rem padding) to
+`.section--tight` (4rem), and the Motherload card's two short paragraphs
+merged into one.
+
+Verified: 18/18 page x viewport rows clean, 0 contrast failures on the
+shrunk elements, 0 structural HTML errors, CSS braces balanced (542/542).
+Confirmed live order on production matches.
+
+## Homepage de-duplication, round 2 (2026-12-19, commit `749ec77`)
+Josh's call: still too much scrolling, and no need for a full tier/rate/
+lesson/form list on the homepage when a click gets you the full page.
+Five sections were reproducing their dedicated subpage almost verbatim:
+
+- Events (940px → 482px) — dropped the 3-card sample event grid.
+- Membership (1007px → 482px) — dropped all 3 tier cards (8 tiers, 5
+  bullets each) for one paragraph and a single "Compare all membership
+  tiers" link.
+- Rates (876px → 498px) — dropped the 3-card rate grid for the two
+  headline numbers inline in the lede.
+- Junior (876px → 589px) — dropped the 3 lesson-slot cards for one
+  paragraph.
+- Outings (1252px → 511px) — dropped the entire inline inquiry form (10
+  fields) plus the 6-item "what we help with" list for two buttons:
+  Plan an Outing (links to the real form) and Call the Clubhouse.
+
+Total homepage height: 13,084px → 10,695px (18% cut). Dead `.outings`
+grid CSS removed — the homepage was its only user.
+
+**Real bug caught before shipping:** a `tel:` href got written with the
+display-redacted digits (`tel:+171****4543`) rather than the real number
+— Hermes's terminal output redacts phone numbers in its display, so a
+patch result that LOOKED fine in the tool-call diff had actually written
+the asterisks literally into the file. Caught by grepping the file
+directly for the literal string, not by trusting the diff.
+
+Verified: 18/18 page x viewport rows clean, HTML 0 structural errors, CSS
+braces balanced (539/539), all 6 trimmed-section links resolve 200, 6 real
+`tel:` hrefs confirmed and 0 literal placeholders.
+
 ## Gift cards page (2026-12-19, commit `705d8b2`)
 New `site/pages/gift-cards.html`. Source of truth: the club's own holiday gift-card
 flyer (Josh supplied a photo of it) — $50 card comes with a FREE 9-hole certificate,

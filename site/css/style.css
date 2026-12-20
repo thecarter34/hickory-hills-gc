@@ -1180,16 +1180,6 @@ h4 { font-size: 1.15rem; font-weight: 500; }
    Event strip — the page that doesn't exist on their current site
    ------------------------------------------------------------------------- */
 
-.events {
-  background: var(--c-cream);
-}
-.events__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.6rem;
-}
-@media (max-width: 920px) { .events__grid { grid-template-columns: 1fr; } }
-
 .event-card {
   background: white;
   border: 1px solid var(--c-rule);
@@ -1377,10 +1367,6 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 }
 @media (max-width: 880px) { .leagues__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .leagues__grid { grid-template-columns: 1fr; } }
-
-/* home page teaser shows 3 of 7 - no dangling empty 4th cell */
-.leagues__grid--teaser { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 720px) { .leagues__grid--teaser { grid-template-columns: 1fr; } }
 
 .league-card {
   background: white;

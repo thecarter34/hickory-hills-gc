@@ -130,6 +130,23 @@ h4 { font-size: 1.15rem; font-weight: 500; }
 .section__head--center { text-align: center; margin-left: auto; margin-right: auto; }
 .section__head--center .eyebrow { justify-content: center; }
 
+/* The real Volume One "Best of the Chippewa Valley" reader-poll badge — this
+   is its home section, since it's literally the poll the awards below come
+   from. On the hero photo it clashed (a busy multicolor sticker over a quiet
+   green/cream palette); on the parchment background here it reads as a real
+   trust mark instead of an interruption. */
+.awards-block__seal {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem;
+  /* Slight desaturation — the real badge's native colors (yellow/red/blue)
+     are the point (third-party credibility badges are SUPPOSED to look
+     externally issued, not redesigned to match the host site), but a touch
+     less saturation keeps it from fighting the quiet green/cream palette. */
+  filter: saturate(0.82) brightness(0.98) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+}
+
 /* -------------------------------------------------------------------------
    Navbar
    ------------------------------------------------------------------------- */

@@ -388,6 +388,43 @@ Verified: 18/18 page x viewport rows clean, HTML 0 structural errors, CSS
 braces balanced (539/539), all 6 trimmed-section links resolve 200, 6 real
 `tel:` hrefs confirmed and 0 literal placeholders.
 
+## Pitch email — saved as a GMAIL DRAFT, NOT sent (2026-12-19/20)
+Josh's instruction: **"Don't send right away. Put in drafts."** The pitch to
+Megan Bechel sits in `littlecarter21@gmail.com`'s Gmail Drafts, addressed to
+`eventshhgc@gmail.com` (the club's events inbox — routes to her). Josh
+reviews and sends it from the Gmail web UI.
+
+- Subject `Hickory Hills website mockup` · From `Josh Carter <support@jjctech.net>`
+- Message-ID `<179779927900.1250661.18095452148953825063@jjctech.net>` ·
+  APPENDUID 5133 · verified by fetching it back out of Drafts
+- Plain text only, no markdown markers, phone inside the body
+
+**Don't write a new IMAP script.** `/root/.hermes/scripts/pitch-followup-check.py`
+is the canonical "NEVER sends. Drafts only." tool — load it via `importlib` and
+call its `Session` + `append_draft()`. It already handles the Gmail footguns
+(quoted mailbox names, `imaplib.abort` reconnects, stale session must never
+read as "no reply").
+
+SMTP works: `smtp.gmail.com:587` + STARTTLS, app password from
+`/root/.hermes/.env` (`GMAIL_APP_PASSWORD`). **1Password CLI is not signed in
+on this host** — the env-file path is the working one.
+
+## ForeUp gift card page — from Josh's screenshot (2026-12-19/20)
+Josh sent a phone screenshot of the club's real ForeUp "Purchase Gift Card"
+page: denominations **$25 / $50 / $100 + custom "Other amt."**, and *"Gift card
+details will be emailed to you immediately."* The page is an Angular SPA behind
+a login gate that 403s a headless browser — **ask Josh for a screenshot rather
+than trying to scrape it.**
+
+Two site fixes came out of it:
+- Mockup gift card page now states "$25 cards and custom amounts are available
+  too" (it implied $50 was the floor).
+- "How to Get One" step 3 was "Collect at the clubhouse" — wrong for an ONLINE
+  order, since you never collect anything, it's emailed. Now "Get it your way":
+  online = emailed immediately; phone = ready at the clubhouse.
+- The two $50/$100 tiles stay the headline pair (those carry the free
+  certificate); $25 is stated in the note, not as a third tile.
+
 ## Gift cards page (2026-12-19, commit `705d8b2`)
 New `site/pages/gift-cards.html`. Source of truth: the club's own holiday gift-card
 flyer (Josh supplied a photo of it) — $50 card comes with a FREE 9-hole certificate,

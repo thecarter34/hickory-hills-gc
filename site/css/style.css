@@ -2154,9 +2154,10 @@ p, li { text-wrap: pretty; }
 
 .giftcards__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
 }
+@media (max-width: 1100px) { .giftcards__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 720px) { .giftcards__grid { grid-template-columns: 1fr; } }
 
 /* the card face: cream stock, green band, a real drop shadow so it reads as
@@ -2212,6 +2213,15 @@ p, li { text-wrap: pretty; }
   margin-bottom: 1.4rem;
 }
 .giftcard__bonus i { color: var(--c-brass); font-style: normal; margin-right: 0.4rem; }
+/* the $25 card carries no certificate, so its line is a membership fact, not a
+   bonus - keep it in the same voice but in body type so it doesn't read as a
+   promise of a free round */
+.giftcard__bonus--plain {
+  font-family: var(--f-body);
+  font-style: normal;
+  font-size: 1.05rem;
+  color: var(--c-stone);
+}
 .giftcard__meta {
   list-style: none;
   border-top: 1px solid var(--c-rule);
@@ -2240,11 +2250,12 @@ p, li { text-wrap: pretty; }
   margin-bottom: 1.6rem;
 }
 .giftcard__value strong { color: var(--c-green-deep); font-weight: 600; }
-.giftcard__cta { align-self: flex-start; margin-top: auto; }
+.giftcard__cta { align-self: flex-start; margin-top: auto; width: 100%; }
 /* two CTAs stacked on a card: "Buy online" primary, "Call to order" secondary */
 .giftcard__cta--alt {
   margin-top: 0.5rem;
   align-self: flex-start;
+  width: 100%;
 }
 
 .giftcards__note {

@@ -20,8 +20,18 @@ feature branch has been deleted locally and on GitHub** — `feat/ui-ux-polish-p
 `feat/premium-polish-pass` and `chore/runbook-frontmatter-2026-12-17` are all gone.
 The repo is now `dev` + `origin/dev` only.
 
-`dev` tip at session close: `4c9c7d2` (stats-grid divider fix).
-Shipped commits this session: `7c9eca3` (Google Maps), `27aebfc` (brand asset set),
+`dev` tip at session close: `b2a8ff6` (status → PITCHED, follow-up watcher
+recorded, stale claims corrected). Everything from 2026-12-19/20 is merged into
+`dev` and pushed; **every feature/fix branch has been deleted locally and on
+GitHub** — including `feat/gift-cards-page`, `feat/weddings-and-clubhouse`,
+`feat/event-venue-awards`, `feat/trim-homepage-duplication`,
+`feat/golf-forward-homepage`, `feat/awards-and-clubhouse`, `feat/volume-one-badge`,
+`feat/leagues-events-merge`, `fix/mobile-scroll-polish`,
+`fix/gift-card-online-purchase`, `fix/mockup-footer-copy`,
+`fix/gift-card-denominations`, `fix/gift-cards-standalone` and
+`fix/homepage-section-alignment`. The repo is `dev` + `origin/dev` only.
+
+Shipped commits from the 2026-12-19 session: `7c9eca3` (Google Maps), `27aebfc` (brand asset set),
 `a3af536` (og/twitter meta), `0c6c948` + `9b7174a` (premium polish pass),
 `2b365e0` (junior photo), `2879505` (footer tee sheet), `7fd205c` (ghost button),
 `dfc7613` (homepage duplicates), `c32a370` (mobile menu CTA), `4c9c7d2` (stats grid).

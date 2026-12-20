@@ -110,6 +110,40 @@ Checked the other ruled grids for the same class: the hero stat strip is 4 items
 columns and its 2×2 mobile fallback is already correct; no other grid draws
 dividers per cell.
 
+## Mobile scroll polish review (2026-12-19, commit `96d0184`)
+Josh's ask: review mobile scroll animations, "some of the scroll animations
+and stuff don't work as intended."
+
+Ran a thorough Playwright audit — iPhone 13 emulation, all 9 pages, two
+scroll speeds (realistic incremental + one big fast flick-scroll jump) —
+checking for `.reveal` elements stuck at opacity 0, elements caught
+mid-transition after settling, and console errors. All came back clean on
+every page at both speeds. The reveal system itself (IntersectionObserver +
+a 1200ms force-reveal fallback) is sound.
+
+**Two real mobile-browser bugs found**, both the kind a headless Chromium
+check can't surface:
+
+1. **Hero used static `92vh`.** Mobile Safari's `vh` is locked to the
+   browser's expanded-chrome state, so as the address bar collapses on the
+   first scroll, the hero visibly jumps/jitters. Added `92dvh` (dynamic
+   viewport height) as an override, kept `92vh` as the fallback.
+2. **Mobile menu had no `overscroll-behavior`.** On iOS Safari, flicking past
+   the top/bottom of the open scrollable menu overlay without this "leaks"
+   the scroll gesture to the page behind it, rubber-banding the background.
+   Added `overscroll-behavior-y: contain`.
+
+**Checked and confirmed NOT a bug:** the mobile menu's "Book a Tee Time" CTA
+sits below the initial viewport (menu content is 941px vs a 664px viewport),
+which first looked like a regression of the earlier cutoff fix. Verified by
+actually scrolling the menu container to its end — the CTA is fully
+reachable (ctaBottom 632 ≤ winH 664). That's the existing `overflow-y: auto`
+fix working as designed.
+
+Verified: 18/18 page x viewport rows clean, 0 structural HTML errors, CSS
+braces balanced (533/533), both new properties confirmed computed on a real
+iPhone-13-emulated page, 0 contrast regressions.
+
 ## Leagues above Events, merged (2026-12-19, commit `b53a7f5`)
 Josh's ask: put weekly leagues above events, and collapse the two into one
 section that still links out to the leagues page (and the events page).

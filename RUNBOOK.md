@@ -3,7 +3,7 @@ workflow: v1
 name: Hickory Hills Gc
 type: prospect
 status: VERIFIED
-next: 'Live on dev. Branding + Google Maps shipped and reviewed by Josh. Open: pitch or drop, plus ask the club for their original vector logo artwork'
+next: 'Pitch DRAFTED to Megan Bechel (pitch-2026-12-19.md) - awaiting Josh approval to send. Also open: ask the club for their original vector logo artwork'
 blocker: none
 last_touched: '2026-12-19'
 repo: /workspace/clients/hickory-hills-gc
@@ -109,6 +109,78 @@ no overrides to maintain. Same pattern as `.leagues__grid`.
 Checked the other ruled grids for the same class: the hero stat strip is 4 items in 4
 columns and its 2×2 mobile fallback is already correct; no other grid draws
 dividers per cell.
+
+## Pitch draft to Megan Bechel (2026-12-19, commit `a591083`)
+`pitch-2026-12-19.md` at the repo root. **DRAFT ONLY — NOT SENT.** Josh
+approves the body before it goes (WORKFLOW.md §5).
+
+**Who Megan is:** Group Outings and Banquet Facilities Personnel. **John Norby
+is the General Manager**, Darlene Junker the Superintendent. Megan's inbox is
+`eventshhgc@gmail.com`; general is `info@golfhickoryhills.com`. Megan is the
+right first contact because the mockup's biggest wins are event wins, but the
+website budget is not hers to sign off — the email leaves room for her to loop
+in John.
+
+**Who the club's site vendor is:** their site is **Squarespace**, and the
+footer reads "Website design by TwinCitiesGolf.com" — a golf
+marketing/directory company ("Voted Minnesota's #1 Golf Website", course
+directory, tee times, USGA handicap cards, golf events), NOT a web-design
+agency. So the email asks two things: what the club pays TCG, AND what else
+TCG does for them besides the website. If the fee bundles directory listing +
+tee-time distribution, Josh is replacing a bundle, not a site, and needs to
+know what he'd be taking over. This is the highest-value question in the
+email.
+
+**Pricing (Josh's call):** $1,000 for the build + a free family membership
+covering maintenance. No separate monthly bill. The build is $500 under the
+OFFER.md Website canon ($1,500); the membership is worth $1,500 at the club's
+list family rate vs the $500 Josh actually pays, so the membership is the
+better half of the deal and there's no second ask. **$100/month is deliberately
+NOT in the email** — Josh wants to start with the mockup and talk pricing
+later. Put the $100/mo in the reply when she asks what it costs.
+
+**Also found:** the club's site has NO gift card page, NO weddings/venue page
+(`/group-outings` 404s), and mentions NONE of its event-venue awards.
+
+### Volume One 2026 awards — verified against Volume One, not the club's marketing
+
+| Category | Place |
+|---|---|
+| Best Golf Course | 1st |
+| Best Rehearsal Dinner Venue | 1st |
+| Best Venue for a Wedding Reception | 2nd |
+| Best Wedding Venue | 3rd |
+| **Best Special Event Venue — Large (100+)** | **1st** |
+| **Best Special Event Venue — Small (under 100)** | **1st** |
+
+The two Special Event Venue wins were **not on the club's site at all** — and
+they are first-place wins in exactly the category Megan runs. Added to the
+homepage awards strip and the outings venue section (commit `ae870f4`).
+
+**The "19 years" nuance:** Volume One's 2026 Hall of Fame lists Hickory Hills
+as a **15-year** winner for Best Golf Course (since 2011). The club's own
+"19 years" claim counts the Readers Choice Awards alongside Volume One. The
+site's "19 Years Running" item sits beside a separate "Readers Choice Award"
+item, so the mockup doesn't contradict the club. **Don't put "19" in the
+email — let Megan say it.**
+
+### Awards strip had to become a grid
+The strip was a flex-wrap; the fifth item broke it into a ragged 3+2 triangle
+with each row centering independently. Now an explicit 5-column grid (3
+below 1100px, 2 below 760px, 1 below 420px).
+
+Three separate bugs hit while fixing it — all three would have shipped as a
+"looks fine" strip:
+1. Icons stack above their labels so all five share one baseline (measured:
+   iconTop 457 on every item, item height 81 across the row).
+2. The label box needs a **fixed height, not min-height** — the "1st"/"19"
+   figures are 1.4rem display type and inflate their line box, so a two-line
+   label came out taller than a one-line one.
+3. The label text needs an inner `.awards__label-text` wrapper, or the
+   `<strong>` becomes its own flex item and the figure drifts off the words.
+
+**Lesson:** when a flex child must stay inline with its siblings, wrap it.
+Making the parent a flex container turns every child into a flex item.
 
 ## Gift cards page (2026-12-19, commit `705d8b2`)
 New `site/pages/gift-cards.html`. Source of truth: the club's own holiday gift-card

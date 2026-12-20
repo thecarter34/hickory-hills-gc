@@ -409,6 +409,47 @@ SMTP works: `smtp.gmail.com:587` + STARTTLS, app password from
 `/root/.hermes/.env` (`GMAIL_APP_PASSWORD`). **1Password CLI is not signed in
 on this host** — the env-file path is the working one.
 
+## Gift cards are STANDALONE; certificates and punch card are seasonal (2026-12-20)
+Josh: **"lets be clear. gift cards are on the own. the ones i posted the other
+day were holiday promos."** The page had baked the 12/19 holiday flyer in as if
+it were the standing product. Fixed.
+
+**What changed on the page:**
+- The three tiles ($25, $50, $100) are now just the product: same plain line
+  on each ("Redeemable for rounds, cart fees, or punch cards"), real 2026
+  walking/cart rates, and a value line showing what the card covers. No
+  certificate promises. All three tiles are now structurally identical.
+- Headline "Two cards. Two free rounds." → "Three cards. Any amount you like."
+  Eyebrow "This Holiday Season" → "Gift Cards". Hero lede, section lede,
+  "How to Get One" steps 1 and 4, and the meta description all de-promised.
+- Seasonal material moved to its own labelled section: "Seasonal / The holiday
+  extras." — punch card BOGO 25% plus the $50 → free 9-hole / $100 → free
+  18-hole certificates, framed as offers that "come and go with the season."
+- Grid 3-up (2 ≤1100px, 1 ≤720px); card CTAs full-width so buttons align.
+
+**CUT: the "Every membership comes with a gift card" section.** Josh flagged it
+("what's that claim about included free with College/Junior memberships?") and
+it could not be sourced:
+- Their live site corroborates nothing — zero "gift" mentions on `/memberships`,
+  `/junior-programs`, `/course-info`.
+- Their memberships page lists what memberships actually include: 2 × 9-hole
+  guest passes, a member towel, 10% merch discount — **no gift card**.
+- The tier mapping ("College/Junior → free $25 card") was my synthesis, not a
+  quote, and used tier names that don't exist — their real tiers are
+  **Student** and **College & Tech School Student**; there is no "Junior"
+  membership tier (there's a separate Junior Programs program).
+
+**Lesson:** a club flyer is a snapshot of one seasonal promotion, not the
+product catalog. Don't let promo terms become standing site copy. And when a
+claim's only source is one flyer the club's own site doesn't corroborate, it's
+worth checking with Josh before publishing it to a prospect.
+
+**The draft was updated too** — the gift card bullet now says "built one out —
+$25, $50, $100, or whatever amount someone wants" and no longer mentions
+certificates or a punch card deal. The Gmail DRAFT was replaced (old one
+marked deleted and expunged, verified exactly 1 deleted message before
+expunging): **1 draft to eventshhgc@gmail.com, 0 in Sent.**
+
 ## ForeUp gift card page — from Josh's screenshot (2026-12-19/20)
 Josh sent a phone screenshot of the club's real ForeUp "Purchase Gift Card"
 page: denominations **$25 / $50 / $100 + custom "Other amt."**, and *"Gift card

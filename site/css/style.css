@@ -1579,14 +1579,6 @@ h4 { font-size: 1.15rem; font-weight: 500; }
    Group Outings
    ------------------------------------------------------------------------- */
 
-.outings {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-5);
-  align-items: center;
-}
-@media (max-width: 880px) { .outings { grid-template-columns: 1fr; } }
-
 .outings__form-wrap {
   background: white;
   border: 1px solid var(--c-rule);

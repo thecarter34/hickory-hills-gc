@@ -2241,6 +2241,11 @@ p, li { text-wrap: pretty; }
 }
 .giftcard__value strong { color: var(--c-green-deep); font-weight: 600; }
 .giftcard__cta { align-self: flex-start; margin-top: auto; }
+/* two CTAs stacked on a card: "Buy online" primary, "Call to order" secondary */
+.giftcard__cta--alt {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+}
 
 .giftcards__note {
   margin-top: 2rem;

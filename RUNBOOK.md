@@ -394,9 +394,22 @@ flyer (Josh supplied a photo of it) — $50 card comes with a FREE 9-hole certif
 $100 card with a FREE 18-hole certificate; punch card BOGO 25% off; Adult/Senior/
 Couple/Family membership includes a free $50 card, College/Junior a free $25 card.
 
-**No online purchase exists.** The club's site has no gift card page and ForeUp sells
-tee times only, so the CTA is **call the clubhouse** — there is deliberately no
-"Buy now"/checkout button. Gift card + certificate combined values: $50 card =
+**CORRECTED (2026-12-19, later that night):** the "no online purchase" line
+above was **wrong**. Josh confirmed gift cards CAN be bought online through
+the club's ForeUp system at
+`https://foreupsoftware.com/index.php/booking/21836/9075#/giftcard` — and the
+evidence backs him: that ForeUp instance renders as "Hickory Hills Golf Course
+- Online Booking", its nav has a "Buy Gift Card" item, and the booking payload
+contains `"online_giftcard_purchases":"1"`. The gift card path is simply **not
+linked from anywhere on their live site** (which links ForeUp for `#teetimes`
+only) — that gap is the real value-add.
+
+The gift card page now leads with a "Buy online" button to that ForeUp flow,
+with "Call to order" as the secondary CTA. Denominations on the page are from
+the club's own holiday flyer Josh supplied, not from ForeUp (the ForeUp
+checkout itself is an Angular SPA behind a login gate and could not be
+scraped headless). See the CORRECTION section in `pitch-2026-12-19.md`.
+Gift card + certificate combined values (still on the page): $50 card =
 $68.25–$79.00, $100 card = $127.50–$143.25.
 
 Nav: added to the mobile menu + footer "Play" column on all 8 pages. **The desktop nav

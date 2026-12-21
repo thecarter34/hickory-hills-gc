@@ -3,9 +3,9 @@ workflow: v1
 name: Hickory Hills Gc
 type: prospect
 status: PITCHED
-next: 'Pitch SENT to Megan Bechel 2026-12-20 15:08 CST (eventshhgc@gmail.com). Follow-up cron hickory-hills-gc-pitch-followup (job 2d2f48be69ed, Mondays 9:30am) watches for a reply and DRAFTS a bump - never sends. If she replies: pricing is $1,000 build + free family membership, no monthly bill; $100/mo only if she asks. Also open: ask the club for their original vector logo artwork'
+next: 'Pitch SENT to Megan Bechel 2026-12-20 15:08 CST (eventshhgc@gmail.com). Follow-up cron hickory-hills-gc-pitch-followup (job 2d2f48be69ed, Mondays 9:30am) watches for a reply and DRAFTS a bump - never sends. 2026-12-21 09:30 run: NO REPLY (7 mailboxes searched, positive control OK, 0 errors). A bump draft now sits in Josh's Gmail Drafts (APPENDUID 660094221 5140, subject 'Re: Hickory Hills website mockup') - NOT sent, awaiting Josh. NOTE: WORKFLOW.md 7 says no reply means phone/Facebook, never a second email - so the draft may not be the right move. If she replies: pricing is $1,000 build If she replies: pricing is $1,000 build + free family membership, no monthly bill; $100/mo only if she asks. Also open: ask the club for their original vector logo artwork'
 blocker: none
-last_touched: '2026-12-20'
+last_touched: '2026-12-21'
 repo: /workspace/clients/hickory-hills-gc
 deploy: https://hickory-hills-gc.pages.dev
 slug: hickory-hills-gc
@@ -540,6 +540,47 @@ covering maintenance, no separate monthly bill. $100/month comes only if she
 asks. The email's open ask was what they pay TwinCitiesGolf.com and what else
 TCG handles for them — if it's a bundled fee, Josh is replacing a marketing
 bundle, not a website, and the reply should address that.
+
+## Follow-up log
+
+**2026-12-21 09:30 CST (cron `2d2f48be69ed`, first run) — NO REPLY.**
+Checker: `pitch-followup-check.py` searched 7 mailboxes (INBOX, All Mail, Spam,
+Junk E-mail, Trash, Keep, Personal) for `FROM eventshhgc@gmail.com` since
+20-Dec-2026. 0 hits in every mailbox, 0 errors, 0 reconnects, positive control
+passed (2 hits) → `search_path: ok`, `reliable: true`. **"No reply" is a
+trustworthy read here, not a degraded one.**
+
+**Bump DRAFTED, NOT SENT.** `APPENDUID 660094221 5140` into `[Gmail]/Drafts`,
+subject "Re: Hickory Hills website mockup", From `Josh Carter
+<support@jjctech.net>` to `eventshhgc@gmail.com`, threaded under the original
+pitch via `--in-reply-to` (Message-ID `CACi3-Fg12=9cmSMaU8sRcO2jrFXpgn1rrntXaX=zJFumJW98Gg@mail.gmail.com`).
+Verified by reading the Drafts folder back: exactly ONE draft exists there and
+it is this one (Josh's 69-message Sent Mail still shows the original pitch as
+the last outbound message — nothing was sent by the cron). Josh reviews and
+sends it from the Gmail web UI, or ignores it.
+
+**Bounce check — false positive, NOT a bounce.** The first run flagged one
+"bounce-like" message: `Massive <postmaster@mail.massive.com>`, "23/5 is live,
+plus the biggest options update we have shipped", 2026-12-21 09:32 UTC. Read
+the full message: it is a **bulk marketing newsletter from Massive** (the club's
+email vendor / a mailing list), with a `List-Unsubscribe` header and an empty
+body — nothing to do with the pitch. The checker matched it because "postmaster"
+was in the From line.
+**Fixed in `/root/.hermes/scripts/pitch-followup-check.py`:** the bounce
+detector no longer treats a bare `postmaster` From as proof. It now requires a
+real DSN marker — `mailer-daemon` in the From, or one of `undeliver` /
+`delivery status` / `returned mail` / `delivery failed` / `failed to deliver` /
+`mail delivery failed` / `could not be delivered` in the Subject. Re-ran the
+checker (dry run) after the fix: `bounce_like_messages: []`, still
+`reliable: true`, `replies_found: 0`. The fix is generic — it protects every
+pitch-follow-up cron, not just this one.
+
+**Next step — read WORKFLOW.md §7 before sending the draft.** The lane rule is
+"No reply → phone or Facebook. Never a second email." The cron drafts an email
+bump because that is what the script does, but the drafted email may not be the
+right move one day after the pitch (sent 2026-12-20 15:08). Megan's channel for
+events is the club; the phone/FB path is the lane-correct follow-up. **Josh's
+call — the draft stays unsent either way.**
 
 ## Gift cards page (2026-12-19, commit `705d8b2`)
 New `site/pages/gift-cards.html`. The flyer Josh supplied (2026-12-19) was the
